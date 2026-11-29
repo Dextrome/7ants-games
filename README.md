@@ -34,7 +34,14 @@ game before changing them.
 ## Update it
 
 - Page copy and links: the files above. Play links go to `play.7antsgames.com`
-  (`?connect` online, `?tutorial`, `?mode=duel`).
+  (`?connect` online, `?tutorial`, `?mode=duel`). The "Pick a fight" cards use the page's other
+  options (`difficulty=legendary`, `kills=1`, `tutorial=boss`; the whitelist is in the game's
+  `tools/web/shell.html`). A `data-count` name on a play link names its GoatCounter click
+  (`click-play-<name>`); clicks from a touch screen get `-touch` appended. Online play needs a pilot
+  account on the live zone (`--accounts`), so only the duels and the tutorial may say "no account".
+- Phones: `.desktop-only` / `.touch-only` swap on `(hover: none) and (pointer: coarse)`. A touch
+  screen gets "Send me the link" (`data-share-link`: the Web Share API, else the clipboard) in place
+  of the play buttons, which the game cannot use without a keyboard.
 - Styling: `docs/style.css` (shared by every page). Clip reel, lightbox, trailer and the Mo'
   Mentum toy: `docs/app.js`; each feature runs only on pages that have its elements. After
   changing either, bump `?v=` where the pages include them.

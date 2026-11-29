@@ -84,13 +84,45 @@
   const count = (name) => {
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) { /* analytics never breaks the page */ }
   };
+  // A touch screen without a mouse (the same test as the stylesheet's .touch-only): such a visitor
+  // cannot fly, so their play clicks are counted apart.
+  const touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
     const h = a.href;
     if (h.startsWith("https://store.steampowered.com/app/")) count("click-steam");
     else if (h.startsWith("https://play.google.com/")) count("click-google-play");
-    else if (h.startsWith("https://play.7antsgames.com/")) count("click-play-" + (new URL(h).search.replace(/^\?/, "").split("&")[0].split("=")[0] || "web"));
+    else if (h.startsWith("https://play.7antsgames.com/")) {
+      // data-count names a challenge; otherwise the first option of the address (connect, mode, tutorial)
+      const name = a.dataset.count || new URL(h).search.replace(/^\?/, "").split("&")[0].split("=")[0] || "web";
+      count("click-play-" + name + (touch ? "-touch" : ""));
+    }
+  });
+
+  // ---- "Send me the link": a phone shares the game's address (or copies it) to open on a computer ----
+  document.querySelectorAll("[data-share-link]").forEach((button) => {
+    const status = button.closest(".phone-cta, .fights") && button.closest(".phone-cta, .fights").querySelector(".share-status");
+    const say = (text) => { if (status) status.textContent = text; };
+    button.addEventListener("click", async () => {
+      const url = button.dataset.shareLink;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "FUCK OFF: Mo' Mentum Mo' Problems", text: "Free space combat in the browser. Open it on a computer with a keyboard.", url });
+          count("phone-share");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;  // closed the share sheet
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        say("Link copied: " + url);
+        count("phone-copy");
+      } catch (err) {
+        say("Open " + url + " on a computer.");
+      }
+    });
   });
 
   // ---- Slot Theory trailer: hosted here, the video file loads only when someone presses play ----
