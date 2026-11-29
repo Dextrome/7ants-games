@@ -27,8 +27,8 @@
 <link rel="preload" href="/assets/fuck-off/hero.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="/fonts/SpaceGrotesk-400_700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=5">
-<script src="/app.js?v=5" defer></script>
+<link rel="stylesheet" href="/style.css?v=6">
+<script src="/app.js?v=6" defer></script>
 <script data-goatcounter="https://7antsgames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">
 {
@@ -50,7 +50,7 @@
       "author": { "@id": "https://7antsgames.com/#organization" },
       "publisher": { "@id": "https://7antsgames.com/#organization" },
       "sameAs": ["https://play.7antsgames.com/"],
-      "potentialAction": { "@type": "PlayAction", "target": "https://play.7antsgames.com/?connect" }
+      "potentialAction": { "@type": "PlayAction", "target": "https://play.7antsgames.com/?connect&guest" }
     },
     {
       "@type": "WebPage",
@@ -100,7 +100,7 @@
     <a href="/slot-theory/">Slot Theory</a>
     <a href="/#studio">Studio</a>
   </nav>
-  <a class="btn btn-gold btn-small desktop-only" href="https://play.7antsgames.com/?connect">Play free</a>
+  <a class="btn btn-gold btn-small desktop-only" href="https://play.7antsgames.com/?connect&amp;guest">Play free</a>
 </header>
 
 <main id="main">
@@ -116,17 +116,17 @@
 
   <div class="hero-inner">
     <nav class="crumbs pixel" aria-label="Breadcrumb"><ol><li><a href="/">7 Ants Games</a></li><li aria-current="page">FUCK OFF</li></ol></nav>
-    <p class="eyebrow pixel"><span class="live-dot" aria-hidden="true"></span>Multiplayer · free in your browser</p>
+    <p class="eyebrow pixel" data-live-eyebrow><span class="live-dot" aria-hidden="true"></span><span data-live-text>Multiplayer · free in your browser</span></p>
     <h1 class="wordmark" id="fo-title"><span>F</span><span class="wm-u">U</span><span>CK OFF</span></h1>
     <p class="subtitle pixel">Mo' Mentum Mo' Problems</p>
     <p class="hook">Total chaos. <em>No brakes.</em></p>
     <p class="lede lede-tight">Free top-down space combat inspired by SubSpace Continuum. Thrust, drift, bounce off the walls and fire with your own speed behind every bullet, against up to 100 pilots. Bot pilots keep every pub full, day and night.</p>
     <div class="cta-main desktop-only">
-      <a class="btn btn-gold btn-huge" href="https://play.7antsgames.com/?connect">
+      <a class="btn btn-gold btn-huge" href="https://play.7antsgames.com/?connect&amp;guest">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Play free now
       </a>
-      <p class="cta-note">No download. Online play takes a free pilot account.</p>
-      <p class="cta-alt">No account, straight into a fight: <a href="https://play.7antsgames.com/?mode=duel">Duel a bot</a><span class="sep" aria-hidden="true">/</span><a href="https://play.7antsgames.com/?tutorial">Get roasted by the tutorial</a></p>
+      <p class="cta-note">No download. No account. Make one later to keep your name and record.</p>
+      <p class="cta-alt">Or one on one, offline: <a href="https://play.7antsgames.com/?mode=duel">Duel a bot</a><span class="sep" aria-hidden="true">/</span><a href="https://play.7antsgames.com/?tutorial">Get roasted by the tutorial</a></p>
     </div>
     <div class="phone-cta touch-only">
       <p>FUCK OFF flies on a computer with a keyboard. Send yourself the link for later, and watch it in the meantime.</p>
@@ -135,7 +135,7 @@
         <a class="btn btn-ghost" href="/#clips">Watch the clips</a>
       </div>
       <p class="share-status" role="status"></p>
-      <p class="cta-alt">Keyboard attached? <a href="https://play.7antsgames.com/?connect">Play anyway</a></p>
+      <p class="cta-alt">Keyboard attached? <a href="https://play.7antsgames.com/?connect&amp;guest">Play anyway</a></p>
     </div>
     <p class="keys desktop-only"><kbd>Arrows</kbd> fly · <kbd>Shift</kbd> boosts · <kbd>Ctrl</kbd> fires · <kbd>Space</kbd> launches bombs · <kbd>F1</kbd> shows every key</p>
   </div>
@@ -149,7 +149,7 @@
     <div class="section-head reveal">
       <p class="kicker pixel">Pick a fight</p>
       <h2 id="fights-title">Think you can fly?<br><em>Prove it.</em></h2>
-      <p>Each one opens straight into the fight. The first three need no account.</p>
+      <p>Each one opens straight into the fight. None of them needs an account.</p>
     </div>
     <ul class="fight-grid reveal">
       <li><a class="fight fight-legend" href="https://play.7antsgames.com/?mode=duel&amp;opponent=duelist&amp;difficulty=legendary" data-count="legendary">
@@ -170,8 +170,8 @@
         <p>Skip the lessons and fight the tutorial itself. You need one kill. It needs five.</p>
         <span class="fight-go">Make it personal</span>
       </a></li>
-      <li><a class="fight" href="https://play.7antsgames.com/?connect" data-count="orbs">
-        <span class="fight-tag">The pub · free account</span>
+      <li><a class="fight" href="https://play.7antsgames.com/?connect&amp;guest" data-count="orbs">
+        <span class="fight-tag">The pub · no account</span>
         <h3>Hold every orb for three minutes</h3>
         <p>Your side against theirs, humans and bot pilots together, on a map that changes when someone wins.</p>
         <span class="fight-go">Join the pub</span>
@@ -214,7 +214,7 @@
       <ol class="steps">
         <li>Open <a href="https://play.7antsgames.com/">play.7antsgames.com</a> in Chrome, Edge or Firefox on a desktop or laptop. You need a keyboard.</li>
         <li>New to this kind of flying? Take the <a href="https://play.7antsgames.com/?tutorial">tutorial</a> first.</li>
-        <li>Press Play free now to join the hosted zone with a free pilot account, made right in the game, or <a href="https://play.7antsgames.com/?mode=duel">duel a bot</a> with no account until you stop hitting walls.</li>
+        <li>Press Play free now to join the hosted zone as a guest (make a free pilot account in the game to keep your name and record), or <a href="https://play.7antsgames.com/?mode=duel">duel a bot</a> until you stop hitting walls.</li>
       </ol>
     </div>
   </div>
@@ -512,18 +512,25 @@
       <p>Two sides fight over the orbs inside the arena. Fly over one to take it for your side. Hold all of them for three minutes and the pub is won, and the next match starts on the next map.</p>
       <p>Every pub fills up with 24 to 30 bot pilots, so there is always a fight, whoever else is online. They are characters: each has a name, a personality, a mood, memories, grudges and a skill that grows. They chat in their own voice, keep score against their rivals and remember who killed them. They are always marked as bots.</p>
     </div>
-    <div class="chatlog pixel reveal" role="group" aria-label="Chat from a pub">
-      <p class="cl-kill">@zorb_pyro destroyed by @SaltyWalrus</p>
-      <p class="cl-kill">@angry_jackal destroyed by @Rustfalcon3</p>
-      <p><span class="cl-name">@Jackal173&gt;</span> who has the orbs right now?</p>
-      <p><span class="cl-name">@space_viper&gt;</span> Thanks for the kill Toaster419 man.</p>
-      <p><span class="cl-name">@pyro60&gt;</span> wow ty jo</p>
-      <p class="cl-kill">@vex_krill destroyed by @Captainjackal9</p>
-      <p><span class="cl-name">@zorb_pyro&gt;</span> how do i attach to someone</p>
-      <p><span class="cl-name">@xXWizardXx&gt;</span> that was a tax on stupidity and i paid it</p>
-      <p><span class="cl-name">@SaltyWalrus&gt;</span> i win</p>
-      <p><span class="cl-name">@Jackal173&gt;</span> push the orbs together dude</p>
-      <p class="cl-cursor"><span class="cl-you">&gt;</span> <span class="caret" aria-hidden="true"></span></p>
+    <div class="side-stack">
+      <div class="chatlog pixel reveal" role="group" aria-label="Chat from a pub">
+        <p class="cl-kill">@zorb_pyro destroyed by @SaltyWalrus</p>
+        <p class="cl-kill">@angry_jackal destroyed by @Rustfalcon3</p>
+        <p><span class="cl-name">@Jackal173&gt;</span> who has the orbs right now?</p>
+        <p><span class="cl-name">@space_viper&gt;</span> Thanks for the kill Toaster419 man.</p>
+        <p><span class="cl-name">@pyro60&gt;</span> wow ty jo</p>
+        <p class="cl-kill">@vex_krill destroyed by @Captainjackal9</p>
+        <p><span class="cl-name">@zorb_pyro&gt;</span> how do i attach to someone</p>
+        <p><span class="cl-name">@xXWizardXx&gt;</span> that was a tax on stupidity and i paid it</p>
+        <p><span class="cl-name">@SaltyWalrus&gt;</span> i win</p>
+        <p><span class="cl-name">@Jackal173&gt;</span> push the orbs together dude</p>
+        <p class="cl-cursor"><span class="cl-you">&gt;</span> <span class="caret" aria-hidden="true"></span></p>
+      </div>
+      <div class="live" data-live hidden>
+        <p class="live-head pixel"><span class="live-dot" aria-hidden="true"></span>Live from the pub</p>
+        <p class="live-pub" data-live-pub></p>
+        <ul class="live-kills pixel" data-live-kills aria-label="Latest kills"></ul>
+      </div>
     </div>
   </div>
 
@@ -573,8 +580,8 @@
     <img class="launch-ship" src="/assets/fuck-off/ships/kestrel.webp" alt="" width="32" height="32" loading="lazy">
     <h2 id="launch-title">Stop reading.<br><em>Start drifting.</em></h2>
     <div class="cta-main desktop-only">
-      <a class="btn btn-gold btn-huge" href="https://play.7antsgames.com/?connect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Play free now</a>
-      <p class="cta-alt">Or, with no account: <a href="https://play.7antsgames.com/?mode=duel">Duel a bot</a></p>
+      <a class="btn btn-gold btn-huge" href="https://play.7antsgames.com/?connect&amp;guest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Play free now</a>
+      <p class="cta-alt">No account needed. Or one on one: <a href="https://play.7antsgames.com/?mode=duel">Duel a bot</a></p>
     </div>
     <div class="phone-cta touch-only">
       <p>It flies on a computer with a keyboard.</p>

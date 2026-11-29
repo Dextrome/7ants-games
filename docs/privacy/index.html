@@ -26,8 +26,8 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/SpaceGrotesk-400_700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=5">
-<script src="/app.js?v=5" defer></script>
+<link rel="stylesheet" href="/style.css?v=6">
+<script src="/app.js?v=6" defer></script>
 <script data-goatcounter="https://7antsgames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">
 {
@@ -40,7 +40,7 @@
       "name": "Privacy notice: FUCK OFF online and this website | 7 Ants Games",
       "inLanguage": "en",
       "datePublished": "2026-11-19",
-      "dateModified": "2026-11-22",
+      "dateModified": "2026-11-29",
       "isPartOf": { "@id": "https://7antsgames.com/#website" },
       "publisher": { "@id": "https://7antsgames.com/#organization" },
       "breadcrumb": { "@id": "https://7antsgames.com/privacy/#breadcrumb" }
@@ -83,14 +83,14 @@
     <a href="/slot-theory/">Slot Theory</a>
     <a href="/#studio">Studio</a>
   </nav>
-  <a class="btn btn-gold btn-small desktop-only" href="https://play.7antsgames.com/?connect">Play free</a>
+  <a class="btn btn-gold btn-small desktop-only" href="https://play.7antsgames.com/?connect&amp;guest">Play free</a>
 </header>
 
 <main id="main">
 <header class="guide-hero">
   <div class="wrap">
     <nav class="crumbs pixel" aria-label="Breadcrumb"><ol><li><a href="/">7 Ants Games</a></li><li aria-current="page">Privacy notice</li></ol></nav>
-    <p class="kicker pixel">Effective 22 November 2026</p>
+    <p class="kicker pixel">Effective 29 November 2026</p>
     <h1>Privacy notice</h1>
     <p class="lede">What the FUCK OFF online zone and this website keep about you, why, for how long, and how to make it go away.</p>
   </div>
@@ -103,7 +103,8 @@
 
     <h2>The short version</h2>
     <ul>
-      <li>To play online you need an account: a pilot name, an email address and a password.</li>
+      <li>You can play online as a guest: no account, no email address. The server keeps nothing about a guest once it leaves.</li>
+      <li>An account (a pilot name, an email address and a password) keeps your name and your record.</li>
       <li>Your email address is only used to send you codes (confirming the address, resetting the password) and to tell you about changes to your account. It is never shown in the game. There is no newsletter, no advertising and no tracking.</li>
       <li>Your password is never stored. The server keeps a one-way hash of it.</li>
       <li>The game remembers how you play against its characters (kills, deaths, rivalries). That is part of the game, and it goes when your account goes.</li>
@@ -111,6 +112,9 @@
     </ul>
 
     <h2>What is stored, and why</h2>
+    <h3>Playing as a guest</h3>
+    <p>A guest gives only a pilot name (or lets the zone pick one, such as Guest4821). While a guest flies, the server holds its name, ship, score and what the characters think of it in memory, as for anyone in an arena (see "While you play"). None of it is ever written to disk, so none of it is in a backup, and all of it is erased when the guest leaves or the server restarts. A guest's chat goes to the arena like anyone's.</p>
+
     <h3>Your account (on the server, in the account database)</h3>
     <ul>
       <li><strong>Pilot name:</strong> other players and the characters know you by it. Kept until you delete the account.</li>
@@ -140,6 +144,7 @@
       <li><strong>In the browser:</strong> the page and the game connection come from our web gateway, which passes your game traffic to the game server on the same machine. The gateway, too, uses your IP address only to talk to your browser and to limit how many connections one address can open at once (a count held in memory while you are connected), and never logs or stores it. It keeps no cookies and runs no analytics, and the game page loads nothing from other sites.</li>
       <li><strong>What you do in an arena:</strong> your ship's movement and shots go through the server to the other pilots in that arena, and your name, ship and score are shown to them. The server keeps recent game state in memory only, so new arrivals can join the game in progress.</li>
       <li><strong>Chat:</strong> what you type goes to everyone in the arena, and characters may answer you. The server keeps the last lines of an arena's chat in memory only; chat is never written to disk.</li>
+      <li><strong>The zone's live activity:</strong> the server publishes, every 10 seconds, how many pilots and characters are in each arena, the state of each pub's orbs, and the latest kills between the characters, at play.7antsgames.com/status.json. It names no person: a human pilot in it is only "a pilot", and arenas with only humans in them are left out. This website shows it.</li>
       <li><strong>Replays:</strong> the client saves a replay of each online game on the player's own computer, with the names of the pilots in it. Other players' replays of games you were in therefore contain your pilot name and how you flew. Those files are on their computers, not ours, and we cannot delete them.</li>
     </ul>
 
@@ -179,6 +184,7 @@
     <h2 id="website">This website</h2>
     <p>7antsgames.com is a set of plain pages: no cookies, no advertising, no tracking across sites, and fonts and the Slot Theory trailer served from the site itself. GitHub Pages hosts it, so GitHub receives your IP address to deliver the pages, under its own privacy statement.</p>
     <p>We count visits with <a href="https://www.goatcounter.com/">GoatCounter</a>, a privacy-friendly service. Its script loads from gc.zgo.at, and each page view and a few clicks (the links to Steam, Google Play and the browser game, and pressing play on the trailer) are sent to GoatCounter. It sets no cookies and stores nothing in your browser. It records the page, the referring site, your browser and operating system, screen size, country, and a one-way hash of your IP address and browser that changes every day and cannot be traced back to you or used to follow you across days. We use the counts to see which pages and links people use. Your browser's Do Not Track setting is honoured.</p>
+    <p>The FUCK OFF pages fetch the zone's live activity (see "While you play") from play.7antsgames.com, our own server; the gateway there does not log your IP address, and the reply sets no cookies.</p>
     <p>Links to Steam, Discord and the game take you to those sites and their own policies.</p>
 
     <h2>Changes</h2>

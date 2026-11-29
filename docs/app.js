@@ -125,6 +125,103 @@
     });
   });
 
+  // ---- Live from the zone: play.7antsgames.com/status.json (the game server's own summary, every
+  // 10 s): the pub's map, pilots and orbs, and the latest kills. It names no human (a human in the
+  // feed is "a pilot") and has no count of humans, so the page never shows an empty server. Nothing
+  // shows until it answers, and everything goes again if it stops.
+  const livePanels = document.querySelectorAll("[data-live]");
+  const liveEyebrows = document.querySelectorAll("[data-live-eyebrow]");
+  if (livePanels.length || liveEyebrows.length) {
+    const MAPS = { hollow: "The Hollow", compass: "The Compass", bulwark: "The Bulwark", drift: "The Drift" };
+    const mapName = (file) => {
+      const key = String(file || "").replace(/\.lvl$/i, "").toLowerCase();
+      return MAPS[key] || (key ? key.charAt(0).toUpperCase() + key.slice(1) : "");
+    };
+    const clock = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    const ago = (s) => (s < 60 ? s + "s" : Math.floor(s / 60) + "m") + " ago";
+    const el = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    const botIcon = () => {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "bot-i");
+      svg.setAttribute("viewBox", "0 0 12 12");
+      svg.setAttribute("aria-label", "bot");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M5 0h2v2H5zM2 3h8a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v2h2V5zm4 0v2h2V5z");
+      path.setAttribute("fill-rule", "evenodd");
+      svg.appendChild(path);
+      return svg;
+    };
+    const pilot = (name, bot) => {
+      const span = el("span", bot ? "lk-bot" : "lk-human");
+      if (bot) { span.appendChild(botIcon()); span.appendChild(document.createTextNode("@" + name)); }
+      else span.textContent = "a pilot";
+      return span;
+    };
+    const eyebrowText = new Map();
+    liveEyebrows.forEach((e) => eyebrowText.set(e, e.querySelector("[data-live-text]")?.textContent));
+    const hide = () => {
+      livePanels.forEach((p) => { p.hidden = true; });
+      liveEyebrows.forEach((e) => { const t = e.querySelector("[data-live-text]"); if (t) t.textContent = eyebrowText.get(e); });
+    };
+    const show = (st) => {
+      const pubs = (st.arenas || []).filter((a) => a.kind === "pub").sort((a, b) => b.pilots - a.pilots);
+      if (!(st.pilots > 0) || !pubs.length) { hide(); return; }
+      const pub = pubs[0];
+      const pubNames = new Set(pubs.map((a) => a.name));
+      liveEyebrows.forEach((e) => {
+        const t = e.querySelector("[data-live-text]");
+        if (t) t.textContent = st.pilots + " pilots flying now · free in your browser";
+      });
+      livePanels.forEach((panel) => {
+        const where = panel.querySelector("[data-live-pub]");
+        if (where) {
+          let text = (mapName(pub.map) || pub.name) + ": " + pub.pilots + " pilots in the fight";
+          if (Array.isArray(pub.orbs) && pub.orbs_total > 0) {
+            if (pub.hold_side >= 0 && pub.hold_left_s > 0) text += ". Team " + (pub.hold_side + 1) + " holds every orb: " + clock(pub.hold_left_s) + " to win.";
+            else text += ". Team 1 holds " + pub.orbs[0] + " of the " + pub.orbs_total + " orbs, Team 2 holds " + pub.orbs[1] + ".";
+          } else text += ".";
+          where.textContent = text;
+        }
+        const list = panel.querySelector("[data-live-kills]");
+        if (list) {
+          list.replaceChildren();
+          (st.kills || []).filter((k) => pubNames.has(k.arena)).slice(0, 5).forEach((k) => {
+            const li = el("li");
+            li.appendChild(pilot(k.victim, k.victim_bot));
+            li.appendChild(el("span", "", "destroyed by"));
+            li.appendChild(pilot(k.killer, k.killer_bot));
+            li.appendChild(el("span", "lk-ago", ago(Math.max(0, k.ago_s | 0))));
+            list.appendChild(li);
+          });
+          list.hidden = !list.children.length;
+        }
+        panel.hidden = false;
+      });
+    };
+    let timer = 0;
+    const load = async () => {
+      clearTimeout(timer);
+      if (document.hidden) return;
+      try {
+        const r = await fetch("https://play.7antsgames.com/status.json", { cache: "no-cache", credentials: "omit" });
+        if (!r.ok) throw new Error(r.status);
+        const st = await r.json();
+        if (st.version !== 1) throw new Error("version");
+        show(st);
+      } catch (e) {
+        hide();
+      }
+      timer = setTimeout(load, 20000);
+    };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+    load();
+  }
+
   // ---- Slot Theory trailer: hosted here, the video file loads only when someone presses play ----
   const trailer = document.getElementById("trailer");
   if (trailer) {

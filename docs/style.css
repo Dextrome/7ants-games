@@ -564,3 +564,17 @@ a.trailer:hover .trailer-play { transform: translate(-50%, -50%) scale(1.06); }
   .toy figcaption span:first-child { flex: none; }
   #toy-speed { width: auto; text-align: left; }
 }
+
+/* Live from the zone (app.js, play.7antsgames.com/status.json): hidden until the zone answers */
+.side-stack { min-width: 0; }
+.live { margin-top: 18px; padding: 16px 18px; border: 1px solid rgba(62, 240, 138, .3); border-radius: 14px; background: rgba(5, 6, 10, .55); }
+.live[hidden] { display: none; }
+.live-head { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 12px; text-transform: uppercase; color: #3ef08a; }
+.live-pub { margin: 0 0 10px; color: #e9eef9; }
+.live-kills { list-style: none; margin: 0; padding: 0; font-size: 12px; line-height: 1.7; color: var(--gold); }
+.live-kills li { display: flex; flex-wrap: wrap; gap: 0 .5em; }
+.live-kills .lk-ago { margin-left: auto; }
+.live-kills[hidden] { display: none; }
+.live-kills .lk-bot, .live-kills .lk-human { color: #a9a3ff; }
+.live-kills .lk-human { font-style: italic; }
+.live-kills .lk-ago { color: #8b93a7; }

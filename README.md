@@ -11,7 +11,7 @@ Published at [7antsgames.com](https://7antsgames.com) with GitHub Pages from `ma
 (`python -m http.server 8080 -d docs`). No build step, no dependencies, no cookies. The only analytics is
 cookieless, anonymous GoatCounter (`7antsgames.goatcounter.com`, script tag after `app.js` on each page, click events in `app.js`); fonts are self-hosted (Silkscreen and Space Grotesk, SIL Open Font License). The Slot
 Theory trailer is self-hosted (`docs/assets/slot-theory/trailer.mp4`, H.264 for every device, plus a WebM; re-encoded from the 69 MB master
-to about 16 MB) and loads only when someone presses play. The only thing from another site is the GoatCounter script.
+to about 16 MB) and loads only when someone presses play. The only things from other sites are the GoatCounter script and the live status from our own game server.
 
 ## Pages
 
@@ -34,11 +34,18 @@ game before changing them.
 ## Update it
 
 - Page copy and links: the files above. Play links go to `play.7antsgames.com`
-  (`?connect` online, `?tutorial`, `?mode=duel`). The "Pick a fight" cards use the page's other
+  (`?connect&guest` online as a guest, `?tutorial`, `?mode=duel`). The "Pick a fight" cards use the page's other
   options (`difficulty=legendary`, `kills=1`, `tutorial=boss`; the whitelist is in the game's
   `tools/web/shell.html`). A `data-count` name on a play link names its GoatCounter click
-  (`click-play-<name>`); clicks from a touch screen get `-touch` appended. Online play needs a pilot
-  account on the live zone (`--accounts`), so only the duels and the tutorial may say "no account".
+  (`click-play-<name>`); clicks from a touch screen get `-touch` appended. The live zone takes guests
+  (`dsb_server --guests`, since 2026-11-29), so online play needs no account; an account keeps the
+  name and record. If the zone ever stops taking guests, the "no account" copy must go.
+- Live from the pub: `app.js` fetches `https://play.7antsgames.com/status.json` (the game server's
+  summary, served by its web gateway; the game repo's `docs/server-plan.md`, phase 6) every 20 s
+  while the tab is visible, into `[data-live]` panels (the busiest pub's map, pilots, orbs, the last
+  five kills) and `[data-live-eyebrow]` (`<n> pilots flying now`). Nothing shows until it answers,
+  and it all goes when it stops. It has no count of humans, and a human in the kill feed is
+  "a pilot": never show a number of humans. The privacy page mentions the fetch.
 - Phones: `.desktop-only` / `.touch-only` swap on `(hover: none) and (pointer: coarse)`. A touch
   screen gets "Send me the link" (`data-share-link`: the Web Share API, else the clipboard) in place
   of the play buttons, which the game cannot use without a keyboard.
