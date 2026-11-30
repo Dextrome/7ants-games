@@ -90,7 +90,8 @@
 <header class="guide-hero">
   <div class="wrap">
     <nav class="crumbs pixel" aria-label="Breadcrumb"><ol><li><a href="/">7 Ants Games</a></li><li aria-current="page">Privacy notice</li></ol></nav>
-    <p class="kicker pixel">Effective 29 November 2026</p>
+    <!-- DRAFT 2026-11-30, NOT PUBLISHED: the characters' inner lives and learning from players. Source: DexSpace docs/privacy-notice.md (branch privacy-learning-draft). Set the date on both when publishing. -->
+    <p class="kicker pixel">Effective [date of publishing]</p>
     <h1>Privacy notice</h1>
     <p class="lede">What the FUCK OFF online zone and this website keep about you, why, for how long, and how to make it go away.</p>
   </div>
@@ -107,13 +108,14 @@
       <li>An account (a pilot name, an email address and a password) keeps your name and your record.</li>
       <li>Your email address is only used to send you codes (confirming the address, resetting the password) and to tell you about changes to your account. It is never shown in the game. There is no newsletter, no advertising and no tracking.</li>
       <li>Your password is never stored. The server keeps a one-way hash of it.</li>
-      <li>The game remembers how you play against its characters (kills, deaths, rivalries). That is part of the game, and it goes when your account goes.</li>
+      <li>The game remembers how you play against its characters (kills, deaths, rivalries, what they conclude about you). That is part of the game, and it goes when your account goes.</li>
+      <li>The characters learn a little from chat: the pub's slang (only how often they heard each word, not from whom) and what you recommend to them, which they try and then tell you what they thought. Titles the game does not know are looked up on Wikidata, without saying who suggested them.</li>
       <li>You can delete your account yourself in the game at any time. Everything below that belongs to it is deleted at once.</li>
     </ul>
 
     <h2>What is stored, and why</h2>
     <h3>Playing as a guest</h3>
-    <p>A guest gives only a pilot name (or lets the zone pick one, such as Guest4821). While a guest flies, the server holds its name, ship, score and what the characters think of it in memory, as for anyone in an arena (see "While you play"). None of it is ever written to disk, so none of it is in a backup, and all of it is erased when the guest leaves or the server restarts. A guest's chat goes to the arena like anyone's.</p>
+    <p>A guest gives only a pilot name (or lets the zone pick one, such as Guest4821). While a guest flies, the server holds its name, ship, score and what the characters think of it in memory, as for anyone in an arena (see "While you play"). None of it is ever written to disk, so none of it is in a backup, and all of it is erased when the guest leaves or the server restarts. A guest's chat goes to the arena like anyone's, and the characters learn from it as from anyone's (see "Chat"), except that nothing a guest recommends is kept with the guest's name or number.</p>
 
     <h3>Your account (on the server, in the account database)</h3>
     <ul>
@@ -134,7 +136,9 @@
     <p>The zone is full of computer-controlled characters (always marked with a robot icon) that remember the pilots they meet. For each human pilot the server keeps:</p>
     <ul>
       <li>your pilot name, when you were first and last seen, a skill rating, and lifetime kills and deaths;</li>
-      <li>for each character that has met you: how it feels about you, kills and deaths between the two of you, how often you met, and short memories such as "keeps getting destroyed by them".</li>
+      <li>for each character that has met you: how it feels about you, kills and deaths between the two of you, how often you met, and short memories such as "keeps getting destroyed by them";</li>
+      <li>what a character has concluded about you from its own games, such as "owns me" or "steals my kills", and whether it spent a day off practising against you;</li>
+      <li>what you recommended to a character (a title from the game's own catalogue of music, games, films, series, channels and books, and the day), and what it thought of it once it tried it. At most 8 recommendations per character; older ones make way for new ones.</li>
     </ul>
     <p>This is how the characters can hold a grudge or remember a good fight. It is stored under your account's number, and <strong>deleting your account deletes all of it</strong>, including every character's memories of you.</p>
 
@@ -143,7 +147,7 @@
       <li><strong>Your connection:</strong> the server needs your IP address to talk to your computer. The game server does not log or store it. UpCloud, our hosting provider, may keep network records under its own policy.</li>
       <li><strong>In the browser:</strong> the page and the game connection come from our web gateway, which passes your game traffic to the game server on the same machine. The gateway, too, uses your IP address only to talk to your browser and to limit how many connections one address can open at once (a count held in memory while you are connected), and never logs or stores it. It keeps no cookies and runs no analytics, and the game page loads nothing from other sites.</li>
       <li><strong>What you do in an arena:</strong> your ship's movement and shots go through the server to the other pilots in that arena, and your name, ship and score are shown to them. The server keeps recent game state in memory only, so new arrivals can join the game in progress.</li>
-      <li><strong>Chat:</strong> what you type goes to everyone in the arena, and characters may answer you. The server keeps the last lines of an arena's chat in memory only; chat is never written to disk.</li>
+      <li><strong>Chat:</strong> what you type goes to everyone in the arena, and characters may answer you. The server keeps the last lines of an arena's chat in memory only; chat is never written to disk, apart from the titles described next. The characters read it as it comes and keep only this from it: how often they heard each word of the pub's slang (a count per word, not who said it or what else was said), and, when you recommend something they find in the game's catalogue, that title and that it was you (see "Your pilot's history"). A title the catalogue does not know is kept on its own, without who said it or when, until the next catalogue update looks it up on Wikidata; if Wikidata knows it as a musician, game, film, series, channel or book, it joins the catalogue. Each name is deleted from the list once it has been looked up.</li>
       <li><strong>The zone's live activity:</strong> the server publishes, every 10 seconds, how many pilots and characters are in each arena, the state of each pub's orbs, and the latest kills between the characters, at play.7antsgames.com/status.json. It names no person: a human pilot in it is only "a pilot", and arenas with only humans in them are left out. This website shows it.</li>
       <li><strong>Replays:</strong> the client saves a replay of each online game on the player's own computer, with the names of the pilots in it. Other players' replays of games you were in therefore contain your pilot name and how you flew. Those files are on their computers, not ours, and we cannot delete them.</li>
     </ul>
@@ -162,6 +166,7 @@
       <li><strong>Resend</strong> sends the game's emails. It receives your email address, your pilot name and the message (for example a code). We send from Resend's EU (Ireland) region; Resend handles the mail under its own privacy policy.</li>
       <li><strong>UpCloud</strong> (UpCloud Ltd, Finland) runs the server the zone is on, in its New York data centre (USA). Your data is therefore stored outside the EU. UpCloud processes it for us under its data processing agreement, and protects transfers outside the EU with the European Commission's standard contractual clauses or an adequacy decision.</li>
       <li><strong>Cloudflare</strong> (Cloudflare R2) stores the encrypted backups. It cannot read them.</li>
+      <li><strong>Wikidata</strong> (the Wikimedia Foundation's free database) receives, from our server, the titles players recommended that the game does not know, to look them up. It never learns who suggested them.</li>
       <li><strong>Other players</strong> see your pilot name, ship, score and chat while you play, and keep replays (see above). They never see your email address.</li>
     </ul>
     <p>Nothing is sold, and nothing is shared for advertising or analytics.</p>
@@ -176,7 +181,7 @@
       <li><strong>See, correct, export or restrict your data, object to how we use it, or anything else:</strong> write to <a href="mailto:support@7antsgames.com">support@7antsgames.com</a>. We answer within one month. We may ask you to confirm the request from your account's email address.</li>
       <li>You can complain to the Belgian Data Protection Authority (Gegevensbeschermingsautoriteit / Autorité de protection des données, <a href="https://www.dataprotectionauthority.be/">dataprotectionauthority.be</a>) if you think we handle your data wrongly.</li>
     </ul>
-    <p>Legal basis, where the GDPR applies: running your account and the online game is the service you asked for (contract); counting wrong passwords and codes and limiting requests protects the accounts (legitimate interest).</p>
+    <p>Legal basis, where the GDPR applies: running your account and the online game is the service you asked for (contract); counting wrong passwords and codes and limiting requests protects the accounts (legitimate interest); what the characters remember of you and learn from chat is part of the game (contract, and for guests our legitimate interest in running it).</p>
 
     <h2>Children</h2>
     <p>You must be at least 16 to make an account.</p>
