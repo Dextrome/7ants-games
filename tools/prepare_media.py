@@ -6,7 +6,7 @@ Sources (local, not in this repo):
   E:/SlotTheory/promo_images/   Slot Theory's Steam gallery (the 2026-11-18 captures, game 1.9.4) and logo
 
 Needs ffmpeg on PATH, Pillow and Chrome or Edge.
-Run: python tools/prepare_media.py [hero clips maps ships slot web]   (default: all of them)
+Run: python tools/prepare_media.py [hero clips fights maps ships slot web]   (default: all of them)
 `web` only makes the WebP copies from what is already in docs/assets; run it after any other part.
 """
 from __future__ import annotations
@@ -37,6 +37,21 @@ REEL = [
     ("hundred-pilots", "feature-100-pilots", "plain", 0, 30),
     ("burst", "mech-burst", "plain", 0, 30),
     ("orbs", "mech-orbs", "plain", 0, 30),
+]
+# The "Pick a fight" cards: short silent loops played and filmed by the game (--capture), no HUD, own
+# maps only. (name, client options, first tick, seconds). The seeds and ticks are moments picked by eye
+# from client 29b334b: a change to the physics or the bots needs new ones.
+DRIFT = DEX / "assets/maps/drift.lvl"
+FIGHTS = [
+    ("legendary", ["--seed", "7", "--mode", "duel", "--ship", "swift", "--opponent", "duelist", "--opponent-ship", "bastion",
+                   "--difficulty", "legendary", "--demo", "duelist", "--demo-difficulty", "legendary", "--kills", "50",
+                   "--map", str(DRIFT)], 3890, 5),
+    ("sudden-death", ["--seed", "11", "--mode", "duel", "--ship", "wraith", "--opponent", "duelist", "--opponent-ship", "shrike",
+                      "--difficulty", "hard", "--demo", "duelist", "--demo-difficulty", "legendary", "--kills", "50",
+                      "--map", str(DRIFT)], 3150, 5),
+    ("boss", ["--seed", "1", "--tutorial", "boss", "--ship", "swift", "--demo", "duelist"], 2300, 5),
+    ("orbs", ["--seed", "3", "--mode", "pub", "--pub-map", "hollow", "--ship", "mantis", "--demo", "duelist",
+              "--demo-difficulty", "legendary", "--society-epoch", "1800000000", "--camera", "0:ship:21"], 4770, 5),
 ]
 MAPS = [("hollow", 0.30), ("compass", 0.45), ("bulwark", 0.40), ("drift", 0.45)]
 # The game's fleet page draws each hull at 64 px in an 80 px cell; here four times that, for the web.
@@ -96,10 +111,10 @@ def render_ships(out: Path) -> None:
 
 
 def main() -> int:
-    parts = set(sys.argv[1:]) or {"hero", "clips", "maps", "ships", "slot", "web"}
+    parts = set(sys.argv[1:]) or {"hero", "clips", "fights", "maps", "ships", "slot", "web"}
     fo = OUT / "fuck-off"
     st = OUT / "slot-theory"
-    for d in (fo / "clips", fo / "maps", fo / "ships", st):
+    for d in (fo / "clips", fo / "fights", fo / "maps", fo / "ships", st):
         d.mkdir(parents=True, exist_ok=True)
 
     # Hero: a busy stretch of a 16 v 16 pub on The Hollow, between two of its captions (38 to 56 s),
@@ -128,6 +143,22 @@ def main() -> int:
                "-movflags", "+faststart", str(fo / "clips" / f"{name}.mp4"))
             ff("-ss", "4", "-i", str(path), "-frames:v", "1", "-vf", vf, "-q:v", "4",
                str(fo / "clips" / f"{name}.jpg"))
+
+    if "fights" in parts:
+        client = DEX / "build/msvc-release/src/client/dsb_client.exe"
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            for name, options, tick, seconds in FIGHTS:
+                data = Path(tmp) / name
+                data.mkdir()
+                subprocess.run([str(client), "--capture", str(data / "run"), "--capture-fps", "30", "--capture-scale", "2",
+                                "--hud", "none", "--data-dir", str(data), "--settings", str(data / "settings.txt"), *options,
+                                "--capture-from-tick", str(tick), "--capture-to-tick", str(tick + seconds * 100)],
+                               check=True, stdout=subprocess.DEVNULL, timeout=600)
+                crop = "crop=960:600,scale=640:400:flags=area,setsar=1"
+                out = fo / "fights" / f"{name}.mp4"
+                ff("-i", str(data / "run.mp4"), "-an", "-vf", crop, "-c:v", "libx264", "-crf", "27", "-preset", "slow",
+                   "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out))
+                ff("-ss", f"{seconds * 0.6:.2f}", "-i", str(out), "-frames:v", "1", "-q:v", "3", str(out.with_suffix(".jpg")))
 
     # Map stills from the map tours, taken between two captions.
     if "maps" in parts:
@@ -166,6 +197,8 @@ def main() -> int:
         webp(fo / "hero.jpg", fo / "hero.webp")
         for name, *_ in REEL:
             webp(fo / "clips" / f"{name}.jpg", fo / "clips" / f"{name}.webp")
+        for name, *_ in FIGHTS:
+            webp(fo / "fights" / f"{name}.jpg", fo / "fights" / f"{name}.webp")
         for name, _ in MAPS:
             webp(fo / "maps" / f"{name}.jpg", fo / "maps" / f"{name}.webp")
         # Fleet cards show hulls at 92 px and the hero's U at most about 120 px: 240 px covers both at 2x.

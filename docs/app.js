@@ -62,6 +62,15 @@
     clips.forEach((c) => vio.observe(c));
   }
 
+  // ---- Challenge cards: a silent loop of the fight plays while the card is on screen ----
+  const loops = document.querySelectorAll(".fight-shot video");
+  if ("IntersectionObserver" in window && !reduced) {
+    const lio = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+    }, { threshold: 0.25 });
+    loops.forEach((v) => lio.observe(v));
+  }
+
   // ---- Slot Theory lightbox ----
   const box = document.getElementById("lightbox");
   const boxImg = document.getElementById("lightbox-img");

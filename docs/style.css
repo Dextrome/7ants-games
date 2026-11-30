@@ -46,7 +46,7 @@ em { font-style: normal; color: var(--gold); }
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 
 .wrap { width: min(var(--wrap), 100% - 32px); margin-inline: auto; }
-.band { position: relative; padding: clamp(72px, 10vw, 140px) 0; }
+.band { position: relative; padding: clamp(40px, 4.6vw, 64px) 0; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -175,7 +175,7 @@ kbd { font: 600 12px/1 var(--display); padding: 4px 7px; border-radius: 6px; bor
 /* ---------- Sections ---------- */
 .kicker { font-size: 13px; color: var(--gold); text-transform: uppercase; margin-bottom: 18px; }
 h2 { font-size: clamp(38px, 5.6vw, 72px); font-weight: 700; letter-spacing: -0.035em; margin-bottom: 24px; }
-.section-head { max-width: 46rem; margin-bottom: 48px; }
+.section-head { max-width: 46rem; margin-bottom: 30px; }
 .section-head p:not(.kicker), .split-copy p:not(.kicker) { color: #c3cad8; font-size: 18px; }
 .split { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
@@ -194,7 +194,7 @@ h2 { font-size: clamp(38px, 5.6vw, 72px); font-weight: 700; letter-spacing: -0.0
 #toy-speed { flex: none; width: 21ch; text-align: right; color: var(--cyan); }
 
 /* Clips */
-.clips { background: linear-gradient(180deg, var(--bg), var(--bg-2) 30%, var(--bg-2) 70%, var(--bg)); padding-bottom: clamp(60px, 8vw, 110px); }
+.clips { background: linear-gradient(180deg, var(--bg), var(--bg-2) 30%, var(--bg-2) 70%, var(--bg)); padding-bottom: clamp(28px, 3vw, 44px); }
 .reel {
   display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px max(16px, (100% - var(--wrap)) / 2) 30px;
   scrollbar-width: thin; scrollbar-color: var(--wall) transparent;
@@ -279,7 +279,7 @@ h2 { font-size: clamp(38px, 5.6vw, 72px); font-weight: 700; letter-spacing: -0.0
 
 /* Pub */
 .pub { background: linear-gradient(180deg, var(--bg), #080a12); }
-.split-pub { margin-bottom: clamp(60px, 8vw, 100px); }
+.split-pub { margin-bottom: clamp(48px, 6vw, 72px); }
 .chatlog {
   margin: 0; padding: 22px 22px 18px; border-radius: 16px; border: 1px solid var(--edge);
   background: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .7)), #000;
@@ -322,21 +322,21 @@ h2 { font-size: clamp(38px, 5.6vw, 72px); font-weight: 700; letter-spacing: -0.0
 .slab::before, .slab::after { content: ""; position: absolute; width: 10px; height: 10px; background: var(--gold); border: 2px solid #12020a; }
 .slab::before { left: -7px; top: -7px; }
 .slab::after { right: -7px; bottom: -7px; }
-.slab-a { transform: rotate(-2.5deg); margin-bottom: 40px; justify-self: start; }
-.slab-b { transform: rotate(2deg); margin: 18px 0 40px; justify-self: end; }
+.slab-a { transform: rotate(-2.5deg); margin-bottom: 26px; justify-self: start; }
+.slab-b { transform: rotate(2deg); margin: 10px 0 28px; justify-self: end; }
 @media (max-width: 700px) { .slab-a, .slab-b { justify-self: center; } }
 
 /* Launch */
 .launch { text-align: center; background: radial-gradient(ellipse 50% 60% at 50% 60%, rgba(242, 201, 76, .12), transparent 70%), var(--bg); }
 .launch-inner { display: grid; justify-items: center; }
-.launch-ship { width: 112px; height: 112px; margin-bottom: 26px; filter: drop-shadow(0 0 30px rgba(242, 201, 76, .6)); animation: hover 3s ease-in-out infinite; }
+.launch-ship { width: 96px; height: 96px; margin-bottom: 14px; filter: drop-shadow(0 0 30px rgba(242, 201, 76, .6)); animation: hover 3s ease-in-out infinite; }
 @keyframes hover { 50% { transform: translateY(-10px); } }
 .launch h2, .launch h1 { font-size: clamp(46px, 7vw, 92px); }
 .launch h1 { letter-spacing: -0.035em; margin-bottom: 24px; }
 
 /* ---------- Slot Theory ---------- */
 .slot {
-  position: relative; overflow: hidden; padding: clamp(80px, 11vw, 150px) 0;
+  position: relative; overflow: hidden; padding: clamp(44px, 5vw, 72px) 0;
   background: radial-gradient(ellipse 70% 50% at 85% 0%, rgba(255, 63, 164, .18), transparent 70%),
               radial-gradient(ellipse 60% 50% at 0% 100%, rgba(51, 227, 201, .14), transparent 70%), var(--st-bg);
   border-top: 1px solid #1d2450;
@@ -506,15 +506,21 @@ a.trailer:hover .trailer-play { transform: translate(-50%, -50%) scale(1.06); }
 .fights { background: linear-gradient(180deg, var(--bg), var(--bg-2) 40%, var(--bg)); }
 .fight-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 1060px) { .fight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .fight-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {  /* phones: a swipe row, like the clips and the fleet */
+  .fight-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; scroll-padding-inline: 16px; scrollbar-width: thin; scrollbar-color: var(--wall) transparent; }
+  .fight-grid li { flex: 0 0 min(78vw, 320px); scroll-snap-align: start; }
+}
 .fight {
   --c: var(--gold);
-  display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 22px 22px 20px;
+  display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 22px 22px 20px; overflow: hidden;
   border-radius: var(--radius); border: 1px solid var(--edge); border-top: 3px solid var(--c);
   background: linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 60%), var(--panel);
   text-decoration: none; transition: transform .2s, border-color .2s, box-shadow .2s;
 }
 .fight:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 20px 50px -24px var(--c); }
+.fight-shot { position: relative; display: block; aspect-ratio: 8 / 5; margin: -22px -22px 4px; overflow: hidden; background: #000; border-bottom: 1px solid var(--edge); }
+.fight-shot img, .fight-shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.fight:hover .fight-shot img, .fight:hover .fight-shot video { transform: scale(1.04); }
 .fight-tag { font: 12px/1.3 var(--pixel); text-transform: uppercase; color: var(--c); }
 .fight h3 { font-size: clamp(22px, 2.2vw, 27px); letter-spacing: -0.025em; }
 .fight p { margin: 0; color: #c3cad8; font-size: 15.5px; line-height: 1.5; flex: 1; }

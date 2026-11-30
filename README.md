@@ -17,7 +17,7 @@ to about 16 MB) and loads only when someone presses play. The only things from o
 
 | URL | File | What it is |
 | --- | --- | --- |
-| `/` | `docs/index.html` | Studio home: the FUCK OFF hero, clips and toy, a Slot Theory teaser, the studio |
+| `/` | `docs/index.html` | Studio home: the FUCK OFF hero, clips (first, right under the hero), challenge cards, pilots and toy, a Slot Theory teaser, the studio |
 | `/fuck-off/` | `docs/fuck-off/index.html` | FUCK OFF: intro, fleet cards, the pub, maps, tutorial |
 | `/fuck-off/momentum-physics/` | `docs/fuck-off/momentum-physics/index.html` | Guide: how flight works |
 | `/slot-theory/` | `docs/slot-theory/index.html` | Slot Theory: trailer, gallery, how a run works, modes |
