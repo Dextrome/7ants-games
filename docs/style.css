@@ -329,6 +329,8 @@ h2 { font-size: clamp(38px, 5.6vw, 72px); font-weight: 700; letter-spacing: -0.0
 /* Launch */
 .launch { text-align: center; background: radial-gradient(ellipse 50% 60% at 50% 60%, rgba(242, 201, 76, .12), transparent 70%), var(--bg); }
 .launch-inner { display: grid; justify-items: center; }
+.get { display: grid; justify-items: center; gap: 8px; margin: 6px 0 10px; }
+.get .fine { margin: 0; max-width: 30rem; font-size: 14px; color: var(--dim); }
 .launch-ship { width: 96px; height: 96px; margin-bottom: 14px; filter: drop-shadow(0 0 30px rgba(242, 201, 76, .6)); animation: hover 3s ease-in-out infinite; }
 @keyframes hover { 50% { transform: translateY(-10px); } }
 .launch h2, .launch h1 { font-size: clamp(46px, 7vw, 92px); }

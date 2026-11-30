@@ -40,6 +40,11 @@ game before changing them.
   (`click-play-<name>`); clicks from a touch screen get `-touch` appended. The live zone takes guests
   (`dsb_server --guests`, since 2026-11-29), so online play needs no account; an account keeps the
   name and record. If the zone ever stops taking guests, the "no account" copy must go.
+- Desktop download: `FUCK-OFF-Setup.exe` on this repo's latest GitHub release, built by the game repo's
+  `tools/windows/package.ps1`. The pages link to `releases/latest/download/`, so only a release with a file
+  of exactly that name may be "latest". GitHub counts
+  the downloads (the site does not: the privacy page lists every click it counts). A protocol bump of the
+  zone needs a new release with the deploy. Never push a page with the link before the file is there.
 - Live from the pub: `app.js` fetches `https://play.7antsgames.com/status.json` (the game server's
   summary, served by its web gateway; the game repo's `docs/server-plan.md`, phase 6) every 20 s
   while the tab is visible, into `[data-live]` panels (the busiest pub's map, pilots, orbs, the last
