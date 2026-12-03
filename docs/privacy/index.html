@@ -40,7 +40,7 @@
       "name": "Privacy notice: FUCK OFF online and this website | 7 Ants Games",
       "inLanguage": "en",
       "datePublished": "2026-11-19",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-04",
       "isPartOf": { "@id": "https://7antsgames.com/#website" },
       "publisher": { "@id": "https://7antsgames.com/#organization" },
       "breadcrumb": { "@id": "https://7antsgames.com/privacy/#breadcrumb" }
@@ -90,7 +90,7 @@
 <header class="guide-hero">
   <div class="wrap">
     <nav class="crumbs pixel" aria-label="Breadcrumb"><ol><li><a href="/">7 Ants Games</a></li><li aria-current="page">Privacy notice</li></ol></nav>
-    <p class="kicker pixel">Effective 30 November 2026</p>
+    <p class="kicker pixel">Effective 4 December 2026</p>
     <h1>Privacy notice</h1>
     <p class="lede">What the FUCK OFF online zone and this website keep about you, why, for how long, and how to make it go away.</p>
   </div>
@@ -121,7 +121,7 @@
       <li><strong>Pilot name:</strong> other players and the characters know you by it. Kept until you delete the account.</li>
       <li><strong>Email address:</strong> for codes and account notices; one account per address. Kept until you delete the account.</li>
       <li><strong>Password hash (Argon2id):</strong> to check your password. Nobody can read your password from it, including us. Kept until you change the password or delete the account.</li>
-      <li><strong>When the account was made, the last login, and whether the address is confirmed:</strong> for running the account. Kept until you delete the account.</li>
+      <li><strong>When the account was made, the last login, and whether the address is confirmed:</strong> for running the account, and for counting returning players in the daily totals (see "Counting players"). Kept until you delete the account.</li>
       <li><strong>Codes we email you (6 digits):</strong> for confirming the address and resetting the password. Stored only as a hash, valid for 30 minutes, gone when used. At most 5 wrong codes a day per account.</li>
       <li><strong>"Stay logged in" tokens:</strong> to log you in without the password. Stored only as a hash. Each ends 30 days after you last used it, and all of them end when the password is reset or the account is deleted.</li>
     </ul>
@@ -129,7 +129,7 @@
     <p>To stop people guessing passwords and codes, the server counts wrong passwords per account name or address for 15 minutes, and, per account, wrong codes and the code mails sent for a day. These counts are kept in memory only, never written to disk.</p>
 
     <h3>Backups</h3>
-    <p>Every hour the server makes a copy of the account and character databases, encrypts it with a key that only we hold, and stores it with Cloudflare R2 in Western Europe. We keep every copy for two days, then one copy a day, and delete each copy after 30 days. When you delete your account it is gone from the server at once, and from the backups within 30 days, as the older copies expire. We use a backup only to restore the server after a failure; a restore never brings a deleted account back.</p>
+    <p>Every hour the server makes a copy of the account and character databases and of the daily player totals, encrypts it with a key that only we hold, and stores it with Cloudflare R2 in Western Europe. We keep every copy for two days, then one copy a day, and delete each copy after 30 days. When you delete your account it is gone from the server at once, and from the backups within 30 days, as the older copies expire. We use a backup only to restore the server after a failure; a restore never brings a deleted account back.</p>
 
     <h3>Your pilot's history (on the server, in the game's character database)</h3>
     <p>The zone is full of computer-controlled characters (always marked with a robot icon) that remember the pilots they meet. For each human pilot the server keeps:</p>
@@ -148,6 +148,7 @@
       <li><strong>What you do in an arena:</strong> your ship's movement and shots go through the server to the other pilots in that arena, and your name, ship and score are shown to them. The server keeps recent game state in memory only, so new arrivals can join the game in progress.</li>
       <li><strong>Chat:</strong> what you type goes to everyone in the arena, and characters may answer you. The server keeps the last lines of an arena's chat in memory only; chat is never written to disk, apart from the titles described next. The characters read it as it comes and keep only this from it: how often they heard each word of the pub's slang (a count per word, not who said it or what else was said), and, when you recommend something they find in the game's catalogue, that title and that it was you (see "Your pilot's history"). A title the catalogue does not know is kept on its own, without who said it or when, until the next catalogue update looks it up on Wikidata; if Wikidata knows it as a musician, game, film, series, channel or book, it joins the catalogue. Each name is deleted from the list once it has been looked up.</li>
       <li><strong>The zone's live activity:</strong> the server publishes, every 10 seconds, how many pilots and characters are in each arena, the state of each pub's orbs, and the latest kills between the characters, at play.7antsgames.com/status.json. It names no person: a human pilot in it is only "a pilot", and arenas with only humans in them are left out. This website shows it.</li>
+      <li><strong>Counting players:</strong> to know whether people play, the server adds up, for each day: how many people logged in (as guests or with an account, in the browser or the desktop game), how many accounts were made and confirmed, how many accounts came back from an earlier day, how long sessions lasted (under a minute, up to 5 minutes, up to 30, longer), and the minutes played in total. These are totals only: no name, account number, IP address or anything else about one person is in them, and nothing new is stored about you to make them (whether an account came back is read from its last login, see "Your account"). We keep the totals on the server and in its backups, and never publish them.</li>
       <li><strong>Replays:</strong> the client saves a replay of each online game on the player's own computer, with the names of the pilots in it. Other players' replays of games you were in therefore contain your pilot name and how you flew. Those files are on their computers, not ours, and we cannot delete them.</li>
     </ul>
 
@@ -180,7 +181,7 @@
       <li><strong>See, correct, export or restrict your data, object to how we use it, or anything else:</strong> write to <a href="mailto:support@7antsgames.com">support@7antsgames.com</a>. We answer within one month. We may ask you to confirm the request from your account's email address.</li>
       <li>You can complain to the Belgian Data Protection Authority (Gegevensbeschermingsautoriteit / Autorité de protection des données, <a href="https://www.dataprotectionauthority.be/">dataprotectionauthority.be</a>) if you think we handle your data wrongly.</li>
     </ul>
-    <p>Legal basis, where the GDPR applies: running your account and the online game is the service you asked for (contract); counting wrong passwords and codes and limiting requests protects the accounts (legitimate interest); what the characters remember of you and learn from chat is part of the game (contract, and for guests our legitimate interest in running it).</p>
+    <p>Legal basis, where the GDPR applies: running your account and the online game is the service you asked for (contract); counting wrong passwords and codes and limiting requests protects the accounts (legitimate interest); counting players in daily totals tells us whether the game is played (legitimate interest); what the characters remember of you and learn from chat is part of the game (contract, and for guests our legitimate interest in running it).</p>
 
     <h2>Children</h2>
     <p>You must be at least 16 to make an account.</p>
