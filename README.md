@@ -13,6 +13,9 @@ cookieless, anonymous GoatCounter (`7antsgames.goatcounter.com`, script tag afte
 Theory trailer is self-hosted (`docs/assets/slot-theory/trailer.mp4`, H.264 for every device, plus a WebM; re-encoded from the 69 MB master
 to about 16 MB) and loads only when someone presses play. The only things from other sites are the GoatCounter script and the live status from our own game server.
 
+Every game and prototype we have made, with its effort and results, is mapped in `PROJECTS.md` (local only:
+gitignored, because it holds sales figures; refresh its effort numbers with `python tools/project_map.py`).
+
 ## Pages
 
 | URL | File | What it is |
