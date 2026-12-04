@@ -109,6 +109,35 @@
     }
   });
 
+  // ---- Next-game test pages: "should we make it?", the Discord link, and whether the clip held people ----
+  // Counted as want-<idea>, pass-<idea>, discord-<idea> and watch10-<idea> (the clip played 10 s); the
+  // privacy page lists them. Nothing is stored in the browser, so a reload can vote again.
+  document.querySelectorAll("[data-idea]").forEach((box) => {
+    const idea = box.dataset.idea;
+    const votes = box.querySelectorAll("[data-vote]");
+    const thanks = box.querySelector(".idea-thanks");
+    votes.forEach((b) => b.addEventListener("click", () => {
+      count(b.dataset.vote + "-" + idea);
+      votes.forEach((x) => { x.disabled = true; });
+      b.classList.add("chosen");
+      if (thanks) {
+        thanks.querySelector("p").textContent = b.dataset.thanks || "Thanks.";
+        thanks.hidden = false;
+      }
+    }));
+    const discord = box.querySelector("a[data-discord]");
+    if (discord) discord.addEventListener("click", () => count("discord-" + idea));
+  });
+  document.querySelectorAll("video[data-watch]").forEach((v) => {
+    const idea = v.dataset.watch;
+    let counted = false;
+    v.addEventListener("timeupdate", () => {
+      if (!counted && v.currentTime >= 10) { counted = true; count("watch10-" + idea); }
+    });
+    // The clip plays by itself, muted, unless the visitor asked for less motion; the controls stay.
+    if (!reduced) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+  });
+
   // ---- "Send me the link": a phone shares the game's address (or copies it) to open on a computer ----
   document.querySelectorAll("[data-share-link]").forEach((button) => {
     const status = button.closest(".phone-cta, .fights") && button.closest(".phone-cta, .fights").querySelector(".share-status");
