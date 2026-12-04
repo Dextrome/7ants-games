@@ -595,6 +595,8 @@ a.trailer:hover .trailer-play { transform: translate(-50%, -50%) scale(1.06); }
 .idea-clip { border: 1px solid var(--edge); border-radius: var(--radius); overflow: hidden; background: #000; }
 .idea-clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .idea-label { margin: 10px 0 0; color: var(--dim); font-size: 14px; }
+.idea-play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 20px 0 0; }
+.idea-play span { color: var(--dim); font-size: 14px; }
 .idea-body { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 4vw, 48px); margin-top: clamp(28px, 4vw, 44px); }
 @media (max-width: 860px) { .idea-body { grid-template-columns: 1fr; } }
 .idea-body h2 { font-size: clamp(24px, 2.6vw, 30px); margin-bottom: 12px; }

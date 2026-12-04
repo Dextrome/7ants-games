@@ -2,7 +2,8 @@
 
 Each page shows one candidate's short hook clip (docs/assets/next/<idea>/clip.mp4: the wide cut of a fresh,
 purpose-made render, made under E:/trailer-production/<idea>/; see each edit.py there), what the game would be, and asks "Should we make it?". GoatCounter counts the answers
-(want-<idea>, pass-<idea>), the Discord click (discord-<idea>) and whether the clip held the visitor for
+(want-<idea>, pass-<idea>), the Discord click (discord-<idea>), the link to a playable build if there is one
+(play-<idea>) and whether the clip held the visitor for
 10 seconds (watch10-<idea>); see app.js. The pages are noindex and stay out of the sitemap: ads and posts
 link to them directly, with utm_ tags, so GoatCounter can tell the channels apart.
 
@@ -17,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SITE = "https://7antsgames.com"
 DISCORD = "https://discord.com/invite/cEnnAErRvW"
-ASSET_V = "9"  # the ?v= of style.css and app.js on every page
+ASSET_V = "10"  # the ?v= of style.css and app.js on every page
 
 IDEAS = [
     {
@@ -67,6 +68,7 @@ IDEAS = [
             "Survive the waves, earn XP and unlock upgrades for future runs.",
         ],
         "poster_alt": "Meldkin organisms clustered at the centre of a spiral path, attacking a line of layered enemies",
+        "play": ("https://7antsgames.itch.io/meldkin", "Play the prototype free on itch.io", "Windows and Android"),
     },
 ]
 
@@ -137,7 +139,7 @@ PAGE = """<!doctype html>
         <ol class="idea-loop">
 {loop}
         </ol>
-      </div>
+{play}      </div>
       <div class="idea-ask">
         <h2>Should we make it?</h2>
         <p>We are choosing our next game, and this is one of the candidates. One click tells us whether to build it.</p>
@@ -171,6 +173,16 @@ PAGE = """<!doctype html>
 """
 
 
+def play_block(idea: dict) -> str:
+    """Optional link to a playable build (counted as play-<idea>, see app.js)."""
+    if "play" not in idea:
+        return ""
+    url, text, platforms = idea["play"]
+    e = lambda s: html.escape(s, quote=True)
+    return (f'        <p class="idea-play"><a class="btn btn-ghost" href="{e(url)}" data-play>{e(text)}</a>'
+            f'<span>{e(platforms)}</span></p>\n')
+
+
 def main() -> None:
     e = lambda s: html.escape(s, quote=True)
     for idea in IDEAS:
@@ -184,7 +196,7 @@ def main() -> None:
             description=e(idea["description"]), label=e(idea["label"]), pitch=e(idea["pitch"]),
             loop="\n".join(f"          <li>{e(step)}</li>" for step in idea["loop"]),
             poster_alt=e(idea["poster_alt"]), url=f"{SITE}/next/{idea['id']}/", site=SITE, v=ASSET_V,
-            want=e(WANT), pass_=e(PASS), discord=DISCORD,
+            want=e(WANT), pass_=e(PASS), discord=DISCORD, play=play_block(idea),
         ), encoding="utf-8", newline="\n")
         print(f"wrote {out.relative_to(ROOT).as_posix()}")
 
