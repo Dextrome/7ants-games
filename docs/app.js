@@ -127,6 +127,8 @@
     }));
     const discord = box.querySelector("a[data-discord]");
     if (discord) discord.addEventListener("click", () => count("discord-" + idea));
+    const play = box.querySelector("a[data-play]");
+    if (play) play.addEventListener("click", () => count("play-" + idea));
   });
   document.querySelectorAll("video[data-watch]").forEach((v) => {
     const idea = v.dataset.watch;
