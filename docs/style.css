@@ -488,6 +488,14 @@ a.trailer:hover .trailer-play { transform: translate(-50%, -50%) scale(1.06); }
 .launch .cta-main { justify-items: center; }
 .btn-huge { padding: 20px 40px; font-size: 21px; border-radius: 14px; text-transform: uppercase; letter-spacing: .04em; }
 .btn-huge svg { width: 24px; height: 24px; }
+.cta-buttons { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; }
+/* The tutorial sits beside the play button: most first-timers missed it as a text link. */
+.btn-tut { padding: 12px 24px; border-radius: 14px; border-width: 3px; background: rgba(255, 79, 163, .16); color: #fff; box-shadow: 0 10px 30px -12px rgba(255, 79, 163, .6); }
+.btn-tut svg { width: 26px; height: 26px; }
+.tut-label { display: grid; gap: 5px; font-size: 19px; text-transform: uppercase; letter-spacing: .04em; }
+.tut-label small { font: 600 13px/1.1 var(--display); text-transform: none; letter-spacing: 0; color: #ffd3e8; }
+.btn-tut:hover { box-shadow: 0 0 0 6px rgba(255, 79, 163, .18), 0 14px 40px -10px rgba(255, 79, 163, .75); }
+.btn-tut:hover small { color: #fff; }
 .cta-note { margin: 0; color: #d6dbe6; font-size: 15px; }
 .cta-alt { margin: 2px 0 0; color: var(--dim); font-size: 15px; }
 .cta-alt a { color: var(--ink); font-weight: 700; text-decoration-color: rgba(255, 79, 163, .8); text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -565,6 +573,7 @@ a.trailer:hover .trailer-play { transform: translate(-50%, -50%) scale(1.06); }
   .btn-big { padding: 14px 20px; font-size: 17px; }
   .btn-huge { padding: 18px 24px; font-size: 19px; width: 100%; justify-content: center; }
   .cta-main { justify-items: stretch; }
+  .cta-buttons .btn { flex: 1 1 100%; justify-content: center; }
   .cta-row .btn { flex: 1 1 auto; justify-content: center; }
   .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   .stats div { padding: 12px; }
