@@ -166,13 +166,13 @@
   });
 
   // ---- Live from the zone: play.7antsgames.com/status.json (the game server's own summary, every
-  // 10 s): the pub's map, pilots and orbs, and the latest kills. It names no human (a human in the
+  // 10 s): the pub's map, pilots and orbs, the siege's pilots and flags, and the latest kills. It names no human (a human in the
   // feed is "a pilot") and has no count of humans, so the page never shows an empty server. Nothing
   // shows until it answers, and everything goes again if it stops.
   const livePanels = document.querySelectorAll("[data-live]");
   const liveEyebrows = document.querySelectorAll("[data-live-eyebrow]");
   if (livePanels.length || liveEyebrows.length) {
-    const MAPS = { hollow: "The Hollow", compass: "The Compass", bulwark: "The Bulwark", drift: "The Drift" };
+    const MAPS = { hollow: "The Hollow", compass: "The Compass", bulwark: "The Bulwark", drift: "The Drift", redoubt: "The Redoubt" };
     const mapName = (file) => {
       const key = String(file || "").replace(/\.lvl$/i, "").toLowerCase();
       return MAPS[key] || (key ? key.charAt(0).toUpperCase() + key.slice(1) : "");
@@ -208,29 +208,35 @@
       livePanels.forEach((p) => { p.hidden = true; });
       liveEyebrows.forEach((e) => { const t = e.querySelector("[data-live-text]"); if (t) t.textContent = eyebrowText.get(e); });
     };
+    // Who holds what, as one sentence: "Team 2 holds every orb: 1:42 to win." or "Team 1 holds 2 of
+    // the 3 flags, Team 2 holds 1."
+    const holds = (a, what) => {
+      if (!Array.isArray(a.orbs) || !(a.orbs_total > 0)) return ".";
+      if (a.hold_side >= 0 && a.hold_left_s > 0) return ". Team " + (a.hold_side + 1) + " holds every " + what + ": " + clock(a.hold_left_s) + " to win.";
+      return ". Team 1 holds " + a.orbs[0] + " of the " + a.orbs_total + " " + what + "s, Team 2 holds " + a.orbs[1] + ".";
+    };
     const show = (st) => {
-      const pubs = (st.arenas || []).filter((a) => a.kind === "pub").sort((a, b) => b.pilots - a.pilots);
+      const busiest = (kind) => (st.arenas || []).filter((a) => a.kind === kind).sort((a, b) => b.pilots - a.pilots);
+      const pubs = busiest("pub"), sieges = busiest("siege").filter((a) => a.pilots > 0);
       if (!(st.pilots > 0) || !pubs.length) { hide(); return; }
-      const pub = pubs[0];
-      const pubNames = new Set(pubs.map((a) => a.name));
+      const pub = pubs[0], siege = sieges[0];
+      const feedNames = new Set(pubs.concat(sieges).map((a) => a.name));
       liveEyebrows.forEach((e) => {
         const t = e.querySelector("[data-live-text]");
         if (t) t.textContent = st.pilots + " pilots flying now · free in your browser";
       });
       livePanels.forEach((panel) => {
         const where = panel.querySelector("[data-live-pub]");
-        if (where) {
-          let text = (mapName(pub.map) || pub.name) + ": " + pub.pilots + " pilots in the fight";
-          if (Array.isArray(pub.orbs) && pub.orbs_total > 0) {
-            if (pub.hold_side >= 0 && pub.hold_left_s > 0) text += ". Team " + (pub.hold_side + 1) + " holds every orb: " + clock(pub.hold_left_s) + " to win.";
-            else text += ". Team 1 holds " + pub.orbs[0] + " of the " + pub.orbs_total + " orbs, Team 2 holds " + pub.orbs[1] + ".";
-          } else text += ".";
-          where.textContent = text;
+        if (where) where.textContent = (mapName(pub.map) || pub.name) + ": " + pub.pilots + " pilots in the fight" + holds(pub, "orb");
+        const base = panel.querySelector("[data-live-siege]");
+        if (base) {
+          base.hidden = !siege;
+          if (siege) base.textContent = "The siege on " + (mapName(siege.map) || siege.name) + ": " + siege.pilots + " pilots" + holds(siege, "flag");
         }
         const list = panel.querySelector("[data-live-kills]");
         if (list) {
           list.replaceChildren();
-          (st.kills || []).filter((k) => pubNames.has(k.arena)).slice(0, 5).forEach((k) => {
+          (st.kills || []).filter((k) => feedNames.has(k.arena)).slice(0, 5).forEach((k) => {
             const li = el("li");
             li.appendChild(pilot(k.victim, k.victim_bot));
             li.appendChild(el("span", "", "destroyed by"));
