@@ -486,6 +486,11 @@ a.trailer:hover .trailer-play { transform: translate(-50%, -50%) scale(1.06); }
 .tut-label small { font: 600 13px/1.1 var(--display); text-transform: none; letter-spacing: 0; color: #ffd3e8; }
 .btn-tut:hover { box-shadow: 0 0 0 6px rgba(255, 79, 163, .18), 0 14px 40px -10px rgba(255, 79, 163, .75); }
 .btn-tut:hover small { color: #fff; }
+.btn-dl { --b: rgba(255, 255, 255, .3); padding: 12px 24px; border-radius: 14px; border-width: 3px; background: rgba(5, 6, 10, .45); color: #fff; backdrop-filter: blur(6px); }
+.btn-dl svg { width: 26px; height: 26px; }
+.btn-dl small { color: var(--dim); }
+.btn-dl:hover { --b: rgba(255, 255, 255, .7); box-shadow: 0 0 0 6px rgba(255, 255, 255, .08); }
+.btn-dl:hover small { color: #fff; }
 .cta-note { margin: 0; color: #d6dbe6; font-size: 15px; }
 .cta-alt { margin: 2px 0 0; color: var(--dim); font-size: 15px; }
 .cta-alt a { color: var(--ink); font-weight: 700; text-decoration-color: rgba(255, 79, 163, .8); text-decoration-thickness: 2px; text-underline-offset: 4px; }
