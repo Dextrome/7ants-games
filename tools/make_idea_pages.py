@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SITE = "https://7antsgames.com"
 DISCORD = "https://discord.com/invite/cEnnAErRvW"
-ASSET_V = "10"  # the ?v= of style.css and app.js on every page
+ASSET_V = "12"  # the ?v= of style.css and app.js on every page
 
 IDEAS = [
     {
@@ -113,7 +113,7 @@ PAGE = """<!doctype html>
     <span>7 Ants Games</span>
   </a>
   <nav aria-label="Main">
-    <a href="/fuck-off/">F<span class="nav-u">U</span>CK OFF</a>
+    <a href="/momentummoproblems/">Mo Mentum Mo Problems</a>
     <a href="/slot-theory/">Slot Theory</a>
     <a href="/#studio">Studio</a>
   </nav>
@@ -162,7 +162,7 @@ PAGE = """<!doctype html>
   <nav aria-label="Site">
     <a href="/">Home</a>
     <a href="/slot-theory/">Slot Theory</a>
-    <a href="/fuck-off/">FUCK OFF</a>
+    <a href="/momentummoproblems/">Mo Mentum Mo Problems</a>
     <a href="{discord}">Discord</a>
     <a href="/privacy/">Privacy</a>
   </nav>

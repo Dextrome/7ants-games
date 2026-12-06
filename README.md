@@ -1,6 +1,6 @@
 # 7 Ants Games
 
-The studio site: **FUCK OFF** (Mo' Mentum Mo' Problems), playable in the browser at
+The studio site: **Mo Mentum Mo Problems**, playable in the browser at
 [play.7antsgames.com](https://play.7antsgames.com/?connect), and **Slot Theory**
 ([Steam](https://store.steampowered.com/app/4523160/Slot_Theory/)).
 
@@ -20,13 +20,14 @@ gitignored, because it holds sales figures; refresh its effort numbers with `pyt
 
 | URL | File | What it is |
 | --- | --- | --- |
-| `/` | `docs/index.html` | Studio home: the FUCK OFF hero, clips (first, right under the hero), challenge cards, pilots and toy, a Slot Theory teaser, the studio |
-| `/fuck-off/` | `docs/fuck-off/index.html` | FUCK OFF: intro, fleet cards, the pub, maps, tutorial |
-| `/fuck-off/momentum-physics/` | `docs/fuck-off/momentum-physics/index.html` | Guide: how flight works |
+| `/` | `docs/index.html` | Studio home: the Mo Mentum Mo Problems hero, clips (first, right under the hero), challenge cards, pilots and toy, a Slot Theory teaser, the studio |
+| `/momentummoproblems/` | `docs/momentummoproblems/index.html` | Mo Mentum Mo Problems: intro, fleet cards, the pub, maps, tutorial |
+| `/momentummoproblems/momentum-physics/` | `docs/momentummoproblems/momentum-physics/index.html` | Guide: how flight works |
 | `/slot-theory/` | `docs/slot-theory/index.html` | Slot Theory: trailer, gallery, how a run works, modes |
 | `/slot-theory/how-to-play/` | `docs/slot-theory/how-to-play/index.html` | Guide: a first run |
 | `/privacy/` | `docs/privacy/index.html` | Privacy notice: the online zone and this site (source: the game repo's `docs/privacy-notice.md`) |
 | (any missing URL) | `docs/404.html` | Not found, not indexed |
+| `/fuck-off/`, `/fuck-off/momentum-physics/` | `docs/fuck-off/` | Redirects to the two game pages above: their addresses before the game's rename (2026-12-06). Keep them, so old links and search results still land |
 
 Every page has its own title, description, canonical URL, Open Graph/Twitter tags and JSON-LD
 (`@graph`; the studio is `https://7antsgames.com/#organization`). Paths are root-relative
@@ -43,7 +44,7 @@ game before changing them.
   (`click-play-<name>`); clicks from a touch screen get `-touch` appended. The live zone takes guests
   (`dsb_server --guests`, since 2026-11-29), so online play needs no account; an account keeps the
   name and record. If the zone ever stops taking guests, the "no account" copy must go.
-- Desktop download: `FUCK-OFF-Setup.exe` on this repo's latest GitHub release, built by the game repo's
+- Desktop download: `MoMentumMoProblems-Setup.exe` on this repo's latest GitHub release, built by the game repo's
   `tools/windows/package.ps1`. The pages link to `releases/latest/download/`, so only a release with a file
   of exactly that name may be "latest". GitHub counts
   the downloads (the site does not: the privacy page lists every click it counts). A protocol bump of the
@@ -61,7 +62,7 @@ game before changing them.
   Mentum toy: `docs/app.js`; each feature runs only on pages that have its elements. After
   changing either, bump `?v=` where the pages include them.
 - Media: `python tools/prepare_media.py` rebuilds `docs/assets` from the game projects
-  (FUCK OFF clips rendered by the game's own `tools/media/make_media.py`, the HD fleet drawn by
+  (Mo Mentum Mo Problems clips rendered by the game's own `tools/media/make_media.py`, the HD fleet drawn by
   its `tools/art/hd_fleet.html`, Slot Theory's Steam gallery, the portrait hero video for phones).
   Needs ffmpeg, Pillow and Chrome or Edge. Name parts to rebuild only those:
   `python tools/prepare_media.py ships maps web`. The pages show WebP copies of the stills, sized
@@ -72,7 +73,7 @@ game before changing them.
   network. The same profile URLs are the Organization `sameAs` on the homepage; change both together.
 - Share images: `python tools/make_og.py` renders `docs/assets/og/*.jpg` (1200x630) and
   `docs/assets/brand/logo.png` with Chrome or Edge and Pillow.
-- Fleet cards: `python tools/ship_stats.py` writes them into `docs/fuck-off/index.html` from the
+- Fleet cards: `python tools/ship_stats.py` writes them into `docs/momentummoproblems/index.html` from the
   game's `configs/dsb.cfg`. Run it after a balance change; edit the cards there, not in the page.
 
 ## Check it

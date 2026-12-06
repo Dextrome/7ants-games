@@ -1,7 +1,7 @@
 """Build docs/assets from the game projects' own media.
 
 Sources (local, not in this repo):
-  E:/DexSpace/build/media/      FUCK OFF clips and videos (rendered by the game, tools/media/make_media.py)
+  E:/DexSpace/build/media/      Mo Mentum Mo Problems clips and videos (rendered by the game, tools/media/make_media.py)
   E:/DexSpace/tools/art/        the HD fleet, drawn in code by hd_fleet.html
   E:/SlotTheory/promo_images/   Slot Theory's Steam gallery (the 2026-11-18 captures, game 1.9.4) and logo
 
@@ -112,7 +112,7 @@ def render_ships(out: Path) -> None:
 
 def main() -> int:
     parts = set(sys.argv[1:]) or {"hero", "clips", "fights", "maps", "ships", "slot", "web"}
-    fo = OUT / "fuck-off"
+    fo = OUT / "momentummoproblems"
     st = OUT / "slot-theory"
     for d in (fo / "clips", fo / "fights", fo / "maps", fo / "ships", st):
         d.mkdir(parents=True, exist_ok=True)

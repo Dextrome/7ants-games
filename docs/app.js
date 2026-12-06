@@ -148,7 +148,7 @@
       const url = button.dataset.shareLink;
       if (navigator.share) {
         try {
-          await navigator.share({ title: "FUCK OFF: Mo' Mentum Mo' Problems", text: "Free space combat in the browser. Open it on a computer with a keyboard.", url });
+          await navigator.share({ title: "Mo Mentum Mo Problems", text: "Free space combat in the browser. Open it on a computer with a keyboard.", url });
           count("phone-share");
           return;
         } catch (err) {
@@ -312,7 +312,7 @@
   const W = canvas.width, H = canvas.height, TILE = 16;
   const speedOut = document.getElementById("toy-speed") || { textContent: "" };
   const sprite = new Image();
-  sprite.src = "/assets/fuck-off/ships/kestrel.webp";  // from the site root: the toy runs on more than one page
+  sprite.src = "/assets/momentummoproblems/ships/kestrel.webp";  // from the site root: the toy runs on more than one page
 
   const TURN = 0.75 * Math.PI * 2;  // the Kestrel turns 0.75 times a second
   const THRUST = 320, MAX_SPEED = 430, BOUNCE = 0.6;

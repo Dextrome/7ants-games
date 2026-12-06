@@ -1,6 +1,6 @@
 """Draw the social preview cards (Open Graph / X) from the site's own fonts and game art.
 
-Writes 1200x630 JPEGs to docs/assets/og/: studio.jpg (the home page), fuck-off.jpg and
+Writes 1200x630 JPEGs to docs/assets/og/: studio.jpg (the home page), momentummoproblems.jpg and
 slot-theory.jpg. Each card is an HTML page rendered by headless Chrome or Edge, so the type is
 the site's Space Grotesk and Silkscreen. Run it after the hero frame, the Slot Theory gallery or
 the logo changes.
@@ -41,20 +41,24 @@ body {{ font-family: "Space Grotesk", sans-serif; position: relative; }}
 .pixel {{ font-family: "Silkscreen", monospace; text-transform: uppercase; letter-spacing: .02em; }}
 .brand {{ display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 30px; letter-spacing: .01em; }}
 .brand svg {{ width: 44px; height: 44px; color: #f2c94c; fill: #f2c94c; }}
-.wordmark {{ display: flex; align-items: center; font-weight: 700; line-height: .86; letter-spacing: -0.055em; text-transform: uppercase; }}
+.wordmark {{ display: flex; flex-direction: column; font-weight: 700; line-height: .9; letter-spacing: -0.055em; text-transform: uppercase; }}
+.wordmark .wm-line {{ display: flex; align-items: center; white-space: pre; }}
 .wordmark span {{ background: linear-gradient(180deg, #fff 30%, #ffe08a 75%, #f2c94c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
-.wordmark img {{ width: .62em; height: .62em; margin: 0 .03em 0 .02em; transform: rotate(180deg); filter: drop-shadow(0 0 18px rgba(242, 201, 76, .6)); }}
+.wordmark img {{ width: .62em; height: .62em; margin: 0 -.07em 0 .07em; transform: rotate(180deg); filter: drop-shadow(0 0 18px rgba(242, 201, 76, .6)); }}
 .scan {{ position: absolute; inset: 0; opacity: .3; mix-blend-mode: multiply; background: repeating-linear-gradient(180deg, transparent 0 2px, rgba(0,0,0,.55) 2px 3px); }}
 """
 MARK = ('<svg viewBox="0 0 32 32"><path d="M7 6h18l-9 21" fill="none" stroke="currentColor" stroke-width="3.2" '
         'stroke-linejoin="round"/><circle cx="23.5" cy="21" r="2.6"/><circle cx="26.8" cy="25.6" r="2"/>'
         '<circle cx="20.6" cy="26.4" r="1.6"/></svg>')
-SHIP = url("assets/fuck-off/ships/kestrel.png")
-WORDMARK = f'<span>F</span><img src="{SHIP}" alt=""><span>CK OFF</span>'
+SHIP = url("assets/momentummoproblems/ships/kestrel.png")
+# The game's name as the site's hero draws it: MO' MENTUM over MO' PROBLEMS, the Kestrel nose down as
+# the U of MENTUM. A card centres the lines with align-items: center on the wordmark.
+WORDMARK = (f'<div class="wm-line"><span>Mo\' Ment</span><img src="{SHIP}" alt=""><span>m</span></div>'
+            '<div class="wm-line"><span>Mo\' Problems</span></div>')
 
 CARDS = {
     "studio": f"""
-<div class="bg" style="background-image:url('{url('assets/fuck-off/hero.jpg')}'); clip-path: polygon(0 0, 62% 0, 46% 100%, 0 100%); filter: saturate(1.15)"></div>
+<div class="bg" style="background-image:url('{url('assets/momentummoproblems/hero.jpg')}'); clip-path: polygon(0 0, 62% 0, 46% 100%, 0 100%); filter: saturate(1.15)"></div>
 <div class="bg" style="background-image:url('{url('assets/slot-theory/03_nyx7_bass_drop.jpg')}'); image-rendering:auto; clip-path: polygon(62% 0, 100% 0, 100% 100%, 46% 100%)"></div>
 <div style="position:absolute; inset:0; background: linear-gradient(180deg, rgba(5,6,10,.97) 0%, rgba(5,6,10,.9) 24%, rgba(5,6,10,.35) 44%, rgba(5,6,10,.45) 62%, rgba(5,6,10,.94) 100%)"></div>
 <div style="position:absolute; left:0; right:0; top:0; height:230px; background: linear-gradient(180deg, #05060a 62%, rgba(5,6,10,0))"></div>
@@ -62,22 +66,21 @@ CARDS = {
 <div style="position:absolute; left:56px; top:48px" class="brand">{MARK}<span style="font-size:46px">7 Ants Games</span></div>
 <p class="pixel" style="position:absolute; left:58px; top:118px; font-size:20px; color:#98a1b5">Two games. One plays in your browser.</p>
 <div style="position:absolute; left:56px; bottom:52px">
-  <div class="wordmark" style="font-size:96px">{WORDMARK}</div>
-  <p class="pixel" style="font-size:18px; color:#ff4fa3; margin-top:14px">Plays in your browser</p>
+  <div class="wordmark" style="font-size:64px">{WORDMARK}</div>
+  <p class="pixel" style="font-size:18px; color:#ff4fa3; margin-top:16px">Plays in your browser</p>
 </div>
 <div style="position:absolute; right:56px; bottom:52px; text-align:right">
   <img src="{url('assets/slot-theory/logo.png')}" alt="" style="width:470px; filter: drop-shadow(0 0 24px rgba(255,63,164,.45))">
   <p class="pixel" style="font-size:18px; color:#33e3c9; margin-top:14px">On Steam</p>
 </div>
 """,
-    "fuck-off": f"""
-<div class="bg" style="background-image:url('{url('assets/fuck-off/hero.jpg')}'); filter: saturate(1.15) contrast(1.05)"></div>
+    "momentummoproblems": f"""
+<div class="bg" style="background-image:url('{url('assets/momentummoproblems/hero.jpg')}'); filter: saturate(1.15) contrast(1.05)"></div>
 <div style="position:absolute; inset:0; background: linear-gradient(90deg, rgba(5,6,10,.94) 0%, rgba(5,6,10,.75) 55%, rgba(5,6,10,.35) 100%)"></div>
 <div class="scan"></div>
-<div style="position:absolute; left:64px; top:150px">
-  <div class="wordmark" style="font-size:168px">{WORDMARK}</div>
-  <p class="pixel" style="font-size:34px; color:#ff4fa3; margin-top:26px; text-shadow: 0 0 22px rgba(255,79,163,.5)">Mo' Mentum Mo' Problems</p>
-  <p style="font-size:30px; color:#d6dbe6; margin-top:22px; max-width:900px; line-height:1.3">Multiplayer space combat with no brakes. Plays in your browser.</p>
+<div style="position:absolute; left:64px; top:142px">
+  <div class="wordmark" style="font-size:132px">{WORDMARK}</div>
+  <p style="font-size:30px; color:#d6dbe6; margin-top:34px; max-width:900px; line-height:1.3">Multiplayer space combat with no brakes. Plays in your browser.</p>
 </div>
 <div style="position:absolute; left:64px; top:48px" class="brand">{MARK}<span>7 Ants Games</span></div>
 """,
