@@ -44,17 +44,14 @@ body {{ font-family: "Space Grotesk", sans-serif; position: relative; }}
 .wordmark {{ display: flex; flex-direction: column; font-weight: 700; line-height: .9; letter-spacing: -0.055em; text-transform: uppercase; }}
 .wordmark .wm-line {{ display: flex; align-items: center; white-space: pre; }}
 .wordmark span {{ background: linear-gradient(180deg, #fff 30%, #ffe08a 75%, #f2c94c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
-.wordmark img {{ width: .62em; height: .62em; margin: 0 -.07em 0 .07em; transform: rotate(180deg); filter: drop-shadow(0 0 18px rgba(242, 201, 76, .6)); }}
 .scan {{ position: absolute; inset: 0; opacity: .3; mix-blend-mode: multiply; background: repeating-linear-gradient(180deg, transparent 0 2px, rgba(0,0,0,.55) 2px 3px); }}
 """
 MARK = ('<svg viewBox="0 0 32 32"><path d="M7 6h18l-9 21" fill="none" stroke="currentColor" stroke-width="3.2" '
         'stroke-linejoin="round"/><circle cx="23.5" cy="21" r="2.6"/><circle cx="26.8" cy="25.6" r="2"/>'
         '<circle cx="20.6" cy="26.4" r="1.6"/></svg>')
-SHIP = url("assets/momentummoproblems/ships/kestrel.png")
-# The game's name as the site's hero draws it: MO' MENTUM over MO' PROBLEMS, the Kestrel nose down as
-# the U of MENTUM. A card centres the lines with align-items: center on the wordmark.
-WORDMARK = (f'<div class="wm-line"><span>Mo\' Ment</span><img src="{SHIP}" alt=""><span>m</span></div>'
-            '<div class="wm-line"><span>Mo\' Problems</span></div>')
+# The game's name as the site's hero draws it: MO' MENTUM over MO' PROBLEMS. A card centres the lines
+# with align-items: center on the wordmark.
+WORDMARK = '<div class="wm-line"><span>Mo\' Mentum</span></div><div class="wm-line"><span>Mo\' Problems</span></div>'
 
 CARDS = {
     "studio": f"""
