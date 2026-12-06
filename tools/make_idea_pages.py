@@ -116,6 +116,23 @@ IDEAS = [
         "variants": [("fantasy", "Fantasy town"), ("scifi", "Space station")],
         "variant_q": "One more: which world would you rather run the shop in?",
     },
+    {
+        "id": "collision-course",
+        "title": "Collision Course",
+        "tag": "Throw. Collide. Chain react.",
+        "card": "The monsters are your ammo. Grab one and throw it into the others: Bombers blow, Goo sticks, Bouncers ricochet.",
+        "page_title": "Collision Course: throw monsters at monsters",
+        "description": "Grab a monster and throw it into the pack: Bombers blow up, Goo sticks bodies together and Bouncers ricochet off the walls. Collision Course is a game we might make next.",
+        "label": "Playable prototype. The setup in this clip is staged for the camera; the physics is the game's own.",
+        "pitch": "The monsters are your ammo. Grab one, charge the throw and send it into the pack. Bombers blow up whatever they hit, Goo glues bodies together, Bouncers ricochet off the walls, and the Crushers are too heavy to lift, so you throw everything else at them. Every collision is real physics, so one good throw can set off half the arena.",
+        "loop": [
+            "Grab a monster out of the pack that is coming for you.",
+            "Charge the throw and aim it where it will do the most damage.",
+            "Watch the collisions chain: blasts, sticky clumps, ricochets.",
+            "Clear the arena before they wear you down, then take on the next one.",
+        ],
+        "poster_alt": "One thrown Bomber sets off a chain of blasts through a pile of monsters: 18 hits from one throw",
+    },
 ]
 
 WANT = "Thanks! That is exactly what we needed to know. Join the Discord to hear what happens next."
