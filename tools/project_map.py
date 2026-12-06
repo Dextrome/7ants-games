@@ -21,7 +21,7 @@ FACTORY = "E:/GodotPrototypeFactory"
 
 # (name, repo folder, sub-path inside the repo or None, git author filter or None)
 PROJECTS = [
-    ("FUCK OFF", "E:/DexSpace", None, None),
+    ("Mo Mentum Mo Problems", "E:/DexSpace", None, None),
     ("Slot Theory", "E:/SlotTheory", None, None),
     ("Meldkin", "E:/Meldkin", None, None),
     ("Ant Delve", "E:/AntDelve", None, None),

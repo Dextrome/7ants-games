@@ -31,7 +31,10 @@ DOMAIN = "7antsgames.com"
 REQUIRED_META = ["og:type", "og:site_name", "og:title", "og:description", "og:url", "og:image",
                  "twitter:card", "twitter:image"]
 # Pages that must exist (the site's public URLs).
-EXPECTED_PAGES = ["/", "/fuck-off/", "/fuck-off/momentum-physics/", "/slot-theory/", "/slot-theory/how-to-play/"]
+EXPECTED_PAGES = ["/", "/momentummoproblems/", "/momentummoproblems/momentum-physics/", "/slot-theory/", "/slot-theory/how-to-play/"]
+# Addresses that moved, kept as redirect pages so old links still land (the game's pages before its
+# rename to Mo Mentum Mo Problems): old -> new.
+REDIRECTS = {"/fuck-off/": "/momentummoproblems/", "/fuck-off/momentum-physics/": "/momentummoproblems/momentum-physics/"}
 
 failures: list[str] = []
 notes: list[str] = []
@@ -53,6 +56,7 @@ class Page(HTMLParser):
         self.h: list[tuple[int, str]] = []
         self.imgs: list[dict[str, str | None]] = []
         self.jsonld: list[str] = []
+        self.refresh: str | None = None              # <meta http-equiv="refresh">: a redirect page
         self.text: list[str] = []
         self._in: list[str] = []
         self._heading: tuple[int, list[str]] | None = None
@@ -67,6 +71,8 @@ class Page(HTMLParser):
         if tag == "title":
             self._title = []
         elif tag == "meta":
+            if (a.get("http-equiv") or "").lower() == "refresh":
+                self.refresh = a.get("content") or ""
             key = a.get("property") or a.get("name")
             if key:
                 self.meta.setdefault(key, []).append(a.get("content") or "")
@@ -155,7 +161,9 @@ def main() -> int:
         p.feed(f.read_text(encoding="utf-8"))
         pages[url_of(f)] = p
 
-    indexable = {u: p for u, p in pages.items() if "noindex" not in " ".join(p.meta.get("robots", []))}
+    redirects = {u: p for u, p in pages.items() if p.refresh is not None}
+    indexable = {u: p for u, p in pages.items()
+                 if u not in redirects and "noindex" not in " ".join(p.meta.get("robots", []))}
     print(f"pages: {len(pages)} ({len(indexable)} indexable): {', '.join(sorted(pages))}")
 
     # ---------- deployment basics ----------
@@ -167,6 +175,22 @@ def main() -> int:
     for u in EXPECTED_PAGES:
         if u not in indexable:
             fail(f"{u}: expected public page is missing or noindex")
+    # ---------- redirect pages: an instant refresh to a public page, with the canonical link on it ----------
+    for u, target in REDIRECTS.items():
+        if u not in redirects:
+            fail(f"{u}: expected a redirect page to {target}")
+    for u, p in redirects.items():
+        m = re.fullmatch(r"\s*0\s*;\s*url=(\S+)\s*", p.refresh or "", re.I)
+        target = m.group(1) if m else ""
+        if not m:
+            fail(f"{u}: refresh {p.refresh!r} is not an instant redirect")
+        elif target not in indexable:
+            fail(f"{u}: redirects to {target}, not a public page")
+        elif u in REDIRECTS and REDIRECTS[u] != target:
+            fail(f"{u}: redirects to {target}, expected {REDIRECTS[u]}")
+        canon = [h for rel, h in p.links if rel == "canonical"]
+        if m and canon != [SITE + target]:
+            fail(f"{u}: canonical {canon}, expected {[SITE + target]}")
 
     # ---------- per-page metadata ----------
     descriptions: dict[str, str] = {}
