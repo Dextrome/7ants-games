@@ -608,3 +608,11 @@ a.trailer:hover .trailer-play { transform: translate(-50%, -50%) scale(1.06); }
 .idea-ask .btn.chosen { opacity: 1; }
 .idea-thanks { margin-top: 16px; }
 .idea-thanks p { color: var(--ink); margin-bottom: 14px; }
+.idea-world { margin: 4px 0 18px; }
+.idea-world .idea-world-q { color: var(--ink); margin-bottom: 10px; }
+.idea-world-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.idea-world-pick { display: grid; gap: 6px; padding: 6px 6px 10px; border: 1px solid var(--edge); border-radius: 10px; background: rgba(5, 6, 10, .35); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; text-align: center; transition: border-color .15s, opacity .15s; }
+.idea-world-pick img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.idea-world-pick:hover { border-color: var(--gold); }
+.idea-world-pick[disabled] { opacity: .4; cursor: default; }
+.idea-world-pick.chosen { opacity: 1; border-color: var(--gold); }
