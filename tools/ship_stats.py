@@ -37,7 +37,7 @@ TEAMS = [
     ("Team 2", [
         ("Terrier", "Swift", "#f0626a", "The quickest turn in the fleet."),
         ("Weasel", "Wraith", "#7fa9f2", "The cheapest shots of the big guns."),
-        ("Lancaster", "Anvil", "#b583f2", "EMP bombs on a budget."),
+        ("Lancaster", "Anvil", "#b583f2", "The cheapest EMP bombs."),
         ("Shark", "Hammerhead", "#9a9af0", "Level 3 bombs, slow to turn."),
     ]),
 ]
