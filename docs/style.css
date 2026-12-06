@@ -135,9 +135,8 @@ em { font-style: normal; color: var(--gold); }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #3ef08a; box-shadow: 0 0 0 0 rgba(62, 240, 138, .7); animation: pulse 1.8s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(62, 240, 138, 0); } 100% { box-shadow: 0 0 0 0 rgba(62, 240, 138, 0); } }
 
-/* Two lines, MO' MENTUM over MO' PROBLEMS. Each line is a block of inline text, not flex: flex items
-   are blocks, and the heading's text would read "Mo' Ment u m". The space between the lines keeps the
-   heading's text "Mo' Mentum Mo' Problems". */
+/* Two lines, MO' MENTUM over MO' PROBLEMS, each a block of its own. The space between the lines keeps
+   the heading's text "Mo' Mentum Mo' Problems". */
 .wordmark {
   display: block; margin: 0 0 26px;
   font: 700 clamp(42px, 10.2vw, 136px)/0.9 var(--display); letter-spacing: -0.055em;
@@ -146,18 +145,6 @@ em { font-style: normal; color: var(--gold); }
 }
 .wordmark .wm-line { display: block; white-space: nowrap; }
 .wordmark .wm-line > span { background: linear-gradient(180deg, #fff 30%, #ffe08a 75%, var(--gold) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* The heading's text is the whole title: the U of MENTUM is a real letter, drawn invisible, with the ship over it. */
-/* The ship is a pseudo-element, so nothing but text is inside the heading; padding makes the U as
-   wide as the ship's old slot (.67em). */
-.wordmark .wm-line > .wm-u { position: relative; padding: 0 .028em; background: none; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; }
-.wordmark .wm-u::after {
-  content: ""; position: absolute; left: 50%; top: 50%; margin: -.31em 0 0 -.31em;
-  width: .62em; height: .62em; transform: rotate(180deg);
-  background: url("assets/momentummoproblems/ships/kestrel.webp") center / contain no-repeat;
-  filter: drop-shadow(0 0 18px rgba(242, 201, 76, .6));
-  animation: dive 3.2s ease-in-out infinite;
-}
-@keyframes dive { 0%, 100% { transform: rotate(180deg) translateY(0); } 50% { transform: rotate(180deg) translateY(-.06em); } }
 .lede { font-size: clamp(18px, 1.7vw, 21px); color: #d6dbe6; max-width: 40rem; margin-bottom: 34px; }
 .keys { margin: 22px 0 0; color: var(--dim); font-size: 14px; }
 .keys span { color: #c7cedc; }
