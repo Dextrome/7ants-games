@@ -112,18 +112,44 @@
   // ---- Next-game test pages: "should we make it?", the Discord link, and whether the clip held people ----
   // Counted as want-<idea>, pass-<idea>, discord-<idea> and watch10-<idea> (the clip played 10 s); the
   // privacy page lists them. Nothing is stored in the browser, so a reload can vote again.
+  // A page with two versions of its clip (data-variants) shows one: the one the link names (?world= or
+  // utm_content=), else one at random. Votes and watch10 are then also counted per version
+  // (want-<idea>-<version>), and after voting the visitor can say which version they'd rather play
+  // (world-<pick>-<vote>-<idea>).
   document.querySelectorAll("[data-idea]").forEach((box) => {
     const idea = box.dataset.idea;
     const votes = box.querySelectorAll("[data-vote]");
     const thanks = box.querySelector(".idea-thanks");
+    const video = box.querySelector("video[data-variants]");
+    let version = "";
+    if (video) {
+      const names = video.dataset.variants.split(" ");
+      const q = new URLSearchParams(window.location.search);
+      const named = q.get("world") || q.get("utm_content");
+      version = names.indexOf(named) >= 0 ? named : names[Math.floor(Math.random() * names.length)];
+      if (version !== names[0]) {
+        video.poster = "/assets/next/" + idea + "/poster-" + version + ".webp";
+        video.src = "/assets/next/" + idea + "/clip-" + version + ".mp4";
+      }
+      video.dataset.version = version;
+    }
+    let vote = "";
     votes.forEach((b) => b.addEventListener("click", () => {
-      count(b.dataset.vote + "-" + idea);
+      vote = b.dataset.vote;
+      count(vote + "-" + idea);
+      if (version) count(vote + "-" + idea + "-" + version);
       votes.forEach((x) => { x.disabled = true; });
       b.classList.add("chosen");
       if (thanks) {
         thanks.querySelector("p").textContent = b.dataset.thanks || "Thanks.";
         thanks.hidden = false;
       }
+    }));
+    const picks = box.querySelectorAll("[data-world]");
+    picks.forEach((b) => b.addEventListener("click", () => {
+      count("world-" + b.dataset.world + "-" + (vote || "novote") + "-" + idea);
+      picks.forEach((x) => { x.disabled = true; });
+      b.classList.add("chosen");
     }));
     const discord = box.querySelector("a[data-discord]");
     if (discord) discord.addEventListener("click", () => count("discord-" + idea));
@@ -134,7 +160,11 @@
     const idea = v.dataset.watch;
     let counted = false;
     v.addEventListener("timeupdate", () => {
-      if (!counted && v.currentTime >= 10) { counted = true; count("watch10-" + idea); }
+      if (!counted && v.currentTime >= 10) {
+        counted = true;
+        count("watch10-" + idea);
+        if (v.dataset.version) count("watch10-" + idea + "-" + v.dataset.version);
+      }
     });
     // The clip plays by itself, muted, unless the visitor asked for less motion; the controls stay.
     if (!reduced) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }

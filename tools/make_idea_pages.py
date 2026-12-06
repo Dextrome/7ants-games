@@ -4,7 +4,11 @@ Each page shows one candidate's short hook clip (docs/assets/next/<idea>/clip.mp
 purpose-made render, made under E:/trailer-production/<idea>/; see each edit.py there), what the game would be, and asks "Should we make it?". GoatCounter counts the answers
 (want-<idea>, pass-<idea>), the Discord click (discord-<idea>), the link to a playable build if there is one
 (play-<idea>) and whether the clip held the visitor for
-10 seconds (watch10-<idea>); see app.js. The pages are noindex and stay out of the sitemap: ads and posts
+10 seconds (watch10-<idea>); see app.js. An idea with "variants" has one clip per version
+(clip-<version>.mp4, poster-<version>.webp; poster.jpg is the share image): each visitor sees one, picked at
+random or named by the link (?world=<version> or utm_content=<version>), votes and watch10 are also counted per
+version (want-<idea>-<version>), and after voting a second question asks which version they prefer
+(world-<pick>-<vote>-<idea>). The pages are noindex and stay out of the sitemap: ads and posts
 link to them directly, with utm_ tags, so GoatCounter can tell the channels apart.
 
 Edit IDEAS below and run: python tools/make_idea_pages.py
@@ -18,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SITE = "https://7antsgames.com"
 DISCORD = "https://discord.com/invite/cEnnAErRvW"
-ASSET_V = "12"  # the ?v= of style.css and app.js on every page
+ASSET_V = "13"  # the ?v= of style.css and app.js on every page
 
 IDEAS = [
     {
@@ -69,6 +73,40 @@ IDEAS = [
         ],
         "poster_alt": "Meldkin organisms clustered at the centre of a spiral path, attacking a line of layered enemies",
         "play": ("https://7antsgames.itch.io/meldkin", "Play the prototype free on itch.io", "Windows and Android"),
+    },
+    {
+        "id": "gen-300",
+        "title": "GEN 300",
+        "tag": "Don't fly it. Train it.",
+        "page_title": "GEN 300: train an AI pilot, then send it to fight",
+        "description": "You never touch the controls. You train the AI that flies your ship, one generation at a time, then send it against AIs other players trained. GEN 300 is a game we might make next.",
+        "label": "Concept film: everything in this clip is staged to show the idea. There is no playable game yet.",
+        "pitch": "You never fly the ship. An AI pilot does, and you train it. Watch a generation fly, decide what it should be rewarded for (dodging, aiming, keeping its distance) and run the next one. Generation 1 flies into walls. Generation 300 threads through bullets. Then it fights the AIs other players trained.",
+        "loop": [
+            "Watch a generation of your pilots fly, shoot and crash.",
+            "Set what they are rewarded for: dodging, aiming, keeping their range.",
+            "Train the next generation and watch the fitness curve climb.",
+            "Send your best pilot into the arena against other players' AIs.",
+        ],
+        "poster_alt": "A trained AI pilot at generation 300 flies its ship through a space arena, with its fitness curve and reward settings beside it",
+    },
+    {
+        "id": "shopkeeper-online",
+        "title": "Shopkeeper Online",
+        "tag": "Buy the panic. Sell the hype.",
+        "page_title": "Shopkeeper Online: run the shop in an MMO full of bots",
+        "description": "Run the shop in an MMO where every player is a bot. A patch nerfs an item and they all dump it on you; the next buffs it and they all want it back. Shopkeeper Online is a game we might make next.",
+        "label": "Concept film: everything in this clip is staged to show the idea. There is no playable game yet.",
+        "pitch": "You run the shop in an online game where every player is a bot, and the bots all follow the patch notes. When a patch nerfs an item, the whole server lines up to dump it at your window for whatever you offer. When the next patch buffs it, they all come back to buy it, at whatever you ask. Set your prices, build up stock and get rich on the herd.",
+        "loop": [
+            "Buy loot cheap from the bots at your WE BUY window.",
+            "Sell it back for more at your WE SELL window.",
+            "Read each patch: a nerf sends the herd to sell, a buff sends it to buy.",
+            "Set your prices before the herd arrives, then stock up for the next swing.",
+        ],
+        "poster_alt": "A crowd of bots jams the WE SELL window of a shop as fire staffs sell for 400 gold",
+        "variants": [("fantasy", "Fantasy town"), ("scifi", "Space station")],
+        "variant_q": "One more: which world would you rather run the shop in?",
     },
 ]
 
@@ -128,7 +166,7 @@ PAGE = """<!doctype html>
     </div>
 
     <div class="idea-clip">
-      <video data-watch="{id}" src="/assets/next/{id}/clip.mp4" poster="/assets/next/{id}/poster.webp" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="{title}: a short gameplay clip"></video>
+      <video data-watch="{id}"{variants_attr} src="/assets/next/{id}/{clip}" poster="/assets/next/{id}/{poster}" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="{title}: a short gameplay clip"></video>
     </div>
     <p class="idea-label">{label}</p>
 
@@ -149,7 +187,7 @@ PAGE = """<!doctype html>
         </div>
         <div class="idea-thanks" hidden>
           <p role="status"></p>
-          <a class="btn btn-discord" href="{discord}" data-discord>Join the Discord</a>
+{world}          <a class="btn btn-discord" href="{discord}" data-discord>Join the Discord</a>
         </div>
       </div>
     </div>
@@ -183,11 +221,27 @@ def play_block(idea: dict) -> str:
             f'<span>{e(platforms)}</span></p>\n')
 
 
+def world_block(idea: dict) -> str:
+    """For an idea with versions: after the vote, which one would they rather play (see app.js)."""
+    if "variants" not in idea:
+        return ""
+    e = lambda s: html.escape(s, quote=True)
+    picks = "".join(
+        f'            <button class="idea-world-pick" type="button" data-world="{e(v)}">'
+        f'<img src="/assets/next/{idea["id"]}/poster-{e(v)}.webp" alt="" width="1280" height="720" loading="lazy">'
+        f'<span>{e(label)}</span></button>\n' for v, label in idea["variants"])
+    return (f'          <div class="idea-world">\n            <p class="idea-world-q">{e(idea["variant_q"])}</p>\n'
+            f'            <div class="idea-world-row">\n{picks}            </div>\n          </div>\n')
+
+
 def main() -> None:
     e = lambda s: html.escape(s, quote=True)
     for idea in IDEAS:
         out = DOCS / "next" / idea["id"] / "index.html"
-        for f in ("clip.mp4", "poster.jpg", "poster.webp"):
+        names = [v for v, _ in idea.get("variants", [])]
+        files = ["poster.jpg"] + ([f"clip-{v}.mp4" for v in names] + [f"poster-{v}.webp" for v in names] if names
+                                  else ["clip.mp4", "poster.webp"])
+        for f in files:
             if not (DOCS / "assets" / "next" / idea["id"] / f).exists():
                 raise SystemExit(f"missing docs/assets/next/{idea['id']}/{f}")
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -196,7 +250,10 @@ def main() -> None:
             description=e(idea["description"]), label=e(idea["label"]), pitch=e(idea["pitch"]),
             loop="\n".join(f"          <li>{e(step)}</li>" for step in idea["loop"]),
             poster_alt=e(idea["poster_alt"]), url=f"{SITE}/next/{idea['id']}/", site=SITE, v=ASSET_V,
-            want=e(WANT), pass_=e(PASS), discord=DISCORD, play=play_block(idea),
+            want=e(WANT), pass_=e(PASS), discord=DISCORD, play=play_block(idea), world=world_block(idea),
+            clip=f"clip-{names[0]}.mp4" if names else "clip.mp4",
+            poster=f"poster-{names[0]}.webp" if names else "poster.webp",
+            variants_attr=f' data-variants="{" ".join(names)}"' if names else "",
         ), encoding="utf-8", newline="\n")
         print(f"wrote {out.relative_to(ROOT).as_posix()}")
 
