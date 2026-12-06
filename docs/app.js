@@ -156,6 +156,19 @@
     const play = box.querySelector("a[data-play]");
     if (play) play.addEventListener("click", () => count("play-" + idea));
   });
+  // The /next/ list: shuffled on every visit so no candidate gets the top spot for good; opening one is
+  // counted as open-<idea>.
+  document.querySelectorAll("[data-shuffle]").forEach((list) => {
+    const items = Array.from(list.children);
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((li) => list.appendChild(li));
+  });
+  document.querySelectorAll("a[data-open]").forEach((a) => {
+    a.addEventListener("click", () => count("open-" + a.dataset.open));
+  });
   document.querySelectorAll("video[data-watch]").forEach((v) => {
     const idea = v.dataset.watch;
     let counted = false;
