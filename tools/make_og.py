@@ -5,10 +5,17 @@ slot-theory.jpg. Each card is an HTML page rendered by headless Chrome or Edge, 
 the site's Space Grotesk and Silkscreen. Run it after the hero frame, the Slot Theory gallery or
 the logo changes.
 
-Run: python tools/make_og.py      (needs Pillow and Chrome or Edge)
+Every page's link to a card carries ?v=<first 8 hex of the card's SHA-1>. Discord, X and Slack cache a
+preview image by its URL, so a new card needs a new URL or they keep showing the old one. The script
+updates these after drawing; --stamp updates them without drawing.
+
+Run: python tools/make_og.py          (needs Pillow and Chrome or Edge)
+     python tools/make_og.py --stamp  (only update the ?v= in the pages)
 """
 from __future__ import annotations
 
+import hashlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -113,7 +120,22 @@ def shoot(exe: str, tmp: Path, name: str, html: str, w: int, h: int) -> Image.Im
     return im if im.size == (w, h) else im.crop((0, 0, w, h))
 
 
+def stamp() -> None:
+    """Point every page's link to a card at ?v=<hash of the card>, so link previews fetch the new one."""
+    version = {f.stem: hashlib.sha1(f.read_bytes()).hexdigest()[:8] for f in OUT.glob("*.jpg")}
+    link = re.compile(r"(https://7antsgames\.com/assets/og/([\w-]+)\.jpg)(\?v=[0-9a-f]+)?")
+    for page in sorted(DOCS.rglob("*.html")):
+        text = page.read_bytes().decode("utf-8")
+        new = link.sub(lambda m: f"{m[1]}?v={version[m[2]]}" if m[2] in version else m[0], text)
+        if new != text:
+            page.write_bytes(new.encode("utf-8"))
+            print(f"{page.relative_to(ROOT)}  card links stamped")
+
+
 def main() -> int:
+    if "--stamp" in sys.argv[1:]:
+        stamp()
+        return 0
     OUT.mkdir(parents=True, exist_ok=True)
     exe = browser()
     with tempfile.TemporaryDirectory() as tmp:
@@ -130,6 +152,7 @@ def main() -> int:
         out = brand / "logo.png"
         shoot(exe, Path(tmp), "logo", html, 512, 512).save(out, optimize=True)
         print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1e3:.0f} kB")
+    stamp()
     return 0
 
 
