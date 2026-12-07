@@ -102,6 +102,16 @@ def render_ships(out: Path) -> None:
         raise SystemExit(f"hd_fleet.html: expected 8 hulls, got {len(hulls)}")
     for name, data in hulls:
         hull = Image.open(io.BytesIO(base64.b64decode(data))).convert("RGBA")
+        # The game's exporter (tools/art/export_assets.py, 2026-12-07) softens each 80 px frame: it
+        # blends the paint with a 48x48 sample of the frame and tones down the brightest highlights.
+        # The same here: the same 48x48 grid over the cell, so the detail is grouped at the same scale
+        # relative to the hull, scaled back up smoothly (at four times the size, the game's nearest
+        # scaling would show as blocks the game never draws).
+        paint = hull.resize((48, 48), Image.HAMMING).resize(hull.size, Image.BICUBIC)
+        weight = paint.getchannel("A").point(lambda a: round(.74 * a))
+        colour = Image.composite(paint.convert("RGB"), hull.convert("RGB"), weight)
+        colour = colour.point(lambda c: round(c - .15 * max(c - 108, 0)))
+        hull.paste(colour, (0, 0), hull.getchannel("A"))
         # The page's outline is one pixel at any size: thicken it to the game's proportion.
         grown = hull.getchannel("A").filter(ImageFilter.MaxFilter(SHIP_OUTLINE_PX * 2 + 1))
         ship = Image.new("RGBA", hull.size, (5, 6, 10, 0))
