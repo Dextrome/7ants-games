@@ -41,6 +41,7 @@ PROJECTS = [
     ("Gurk", "E:/Gurk", None, None),
     ("Goblin Janitor", "E:/GoblinJanitor", None, None),
     ("Collision Course", "E:/CollisionCourse", None, None),
+    ("Patch Day Trader", "E:/PatchDayTrader", None, None),
     ("DexUO (own commits)", "E:/DexUO", None, "Dextrome|kenny"),
     ("Factory: Tiny Convoy", FACTORY, "Prototypes/TinyConvoy", None),
     ("Factory: Brick by Brick", FACTORY, "Prototypes/BrickByBrick", None),
