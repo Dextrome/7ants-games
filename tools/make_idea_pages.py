@@ -48,19 +48,11 @@ IDEAS = [
     {
         "id": "tiny-convoy",
         "title": "Tiny Convoy",
-        "tag": "Take everything. Regret it later.",
-        "card": "A little truck tows everything you own through a dangerous desert, and every trailer makes it harder to steer.",
-        "page_title": "Tiny Convoy: take everything, regret it later",
-        "description": "A little truck tows everything you own through the desert. Tiny Convoy is a game we might make next. Should we?",
-        "label": "Concept film: everything in this clip is staged to show the idea. There is no playable game yet.",
-        "pitch": "A little truck tows everything you own through a dangerous desert. Every trailer you hitch is useful, and every one makes the convoy heavier, slower and harder to steer. The decisive moment is knowing when to cut something valuable loose to save the rest.",
-        "loop": [
-            "Drive a small truck along a hostile route.",
-            "Hitch the salvage you find and grow the chain.",
-            "Handle the weight and swing you just created.",
-            "Cut cargo loose when surviving matters more than keeping it.",
-        ],
-        "poster_alt": "An overloaded Tiny Convoy stalls at a canyon edge with the choice to keep pulling or cut loose",
+        "tag": "You have to cross the river twice.",
+        "card": "Haul generators to a relay station and bring four workers home. The ice you break on the way out stays broken.",
+        "label": "Prototype",
+        "poster": "crossing-card.webp",
+        "standalone": True,
     },
     {
         "id": "meldkin",
@@ -317,7 +309,7 @@ def card(idea: dict) -> str:
     Opening it is counted as open-<idea> (see app.js); the list's order is shuffled on every visit."""
     e = lambda s: html.escape(s, quote=True)
     names = [v for v, _ in idea.get("variants", [])]
-    poster = f"poster-{names[0]}.webp" if names else "poster.webp"
+    poster = idea.get("poster", f"poster-{names[0]}.webp" if names else "poster.webp")
     kind = idea["label"].split(":")[0].split(".")[0]          # "Playable prototype" or "Concept film"
     return (f'      <li class="next-card"><a href="/next/{idea["id"]}/" data-open="{idea["id"]}">'
             f'<img src="/assets/next/{idea["id"]}/{poster}" alt="" width="1280" height="720" loading="lazy">'
@@ -354,6 +346,13 @@ def main() -> None:
     e = lambda s: html.escape(s, quote=True)
     for idea in IDEAS:
         out = DOCS / "next" / idea["id"] / "index.html"
+        # Standalone pages use their own layout. Only generate their list entries.
+        if idea.get("standalone"):
+            poster = DOCS / "assets" / "next" / idea["id"] / idea["poster"]
+            for path in (out, poster):
+                if not path.is_file():
+                    raise SystemExit(f"missing {path.relative_to(ROOT).as_posix()}")
+            continue
         names = [v for v, _ in idea.get("variants", [])]
         files = ["poster.jpg"] + ([f"clip-{v}.mp4" for v in names] + [f"poster-{v}.webp" for v in names] if names
                                   else ["clip.mp4", "poster.webp"])
