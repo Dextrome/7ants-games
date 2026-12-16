@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 604 281" fill-rule="evenodd">
+  <title>Tiny Convoy</title>
+  <!-- Letter outlines follow the 100-unit grid from the prototype trailer. -->
+  <defs>
+    <linearGradient id="top" x2="0" y2="1">
+      <stop stop-color="#fffef0"/><stop offset="1" stop-color="#ffebbc"/>
+    </linearGradient>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#ffdf58"/><stop offset="1" stop-color="#ff9e1d"/>
+    </linearGradient>
+    <path id="n" d="M0 0H28L52 48 50 0H78V100H50L26 51 28 100H0Z"/>
+    <path id="y" d="M0 0H31L41 34 52 0H83L56 62V100H26V62Z"/>
+    <path id="o" d="M13 0H65L78 13V87L65 100H13L0 87V13ZM30 24H48V76H30Z"/>
+    <g id="tiny">
+      <path d="M0 0H78V24H54V100H24V24H0ZM85 0H116V100H85Z"/>
+      <use xlink:href="#n" x="123"/><use xlink:href="#y" x="208"/>
+    </g>
+    <g id="convoy">
+      <path d="M13 0H64L77 13V38H48V24H29V76H48V62H77V87L64 100H13L0 87V13Z"/>
+      <use xlink:href="#o" x="84"/><use xlink:href="#n" x="169"/>
+      <path d="M254 0H285L295 67 306 0H337L315 100H276Z"/>
+      <use xlink:href="#o" x="344"/><use xlink:href="#y" x="429"/>
+    </g>
+    <g id="bars">
+      <rect x="57" y="46" width="104" height="14" rx="2"/><rect x="86" y="69" width="75" height="14" rx="2"/>
+      <rect x="433" y="46" width="104" height="14" rx="2"/><rect x="433" y="69" width="75" height="14" rx="2"/>
+    </g>
+  </defs>
+  <g transform="translate(14 30) rotate(-4 290 100) skewX(-8)" stroke-linejoin="round">
+    <use xlink:href="#bars" fill="#ffb02a" stroke="#081427" stroke-width="12" paint-order="stroke"/>
+    <g transform="translate(176 9) scale(.833)">
+      <use xlink:href="#tiny" stroke="#081427" stroke-width="18" y="10"/>
+      <use xlink:href="#tiny" stroke="#081427" stroke-width="16"/>
+      <use xlink:href="#tiny" fill="#425775" y="9"/>
+      <use xlink:href="#tiny" fill="url(#top)" stroke="#081427" stroke-width="4" paint-order="stroke"/>
+    </g>
+    <g transform="translate(34 106) scale(1.025)">
+      <use xlink:href="#convoy" stroke="#081427" stroke-width="16" y="12"/>
+      <use xlink:href="#convoy" stroke="#081427" stroke-width="16"/>
+      <use xlink:href="#convoy" fill="#c74b14" y="10"/>
+      <use xlink:href="#convoy" fill="#ffe997" stroke="#081427" stroke-width="4" paint-order="stroke"/>
+      <use xlink:href="#convoy" fill="url(#base)" y="2"/>
+    </g>
+  </g>
+</svg>

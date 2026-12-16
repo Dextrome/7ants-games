@@ -4,31 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#08131f">
 <meta name="robots" content="noindex">
-<title>Tiny Convoy: take everything, regret it later | 7 Ants Games</title>
-<meta name="description" content="A small truck tows a chain of salvage trailers across a desert. Tiny Convoy is a prototype we might turn into a full game. Tell us if you'd play it.">
+<title>Tiny Convoy | A physics driving game | 7 Ants Games</title>
+<meta name="description" content="Tow a chain of trailers across frozen rivers and desert canyons in Tiny Convoy. Watch the prototype and compare two attempts to get four workers home.">
 <link rel="canonical" href="https://7antsgames.com/next/tiny-convoy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="7 Ants Games">
-<meta property="og:title" content="Tiny Convoy: take everything, regret it later">
-<meta property="og:description" content="A small truck tows a chain of salvage trailers across a desert. Tiny Convoy is a prototype we might turn into a full game. Tell us if you'd play it.">
+<meta property="og:title" content="Tiny Convoy | A physics driving game">
+<meta property="og:description" content="Tow a chain of trailers across frozen rivers and desert canyons in Tiny Convoy. Watch the prototype and compare two attempts to get four workers home.">
 <meta property="og:url" content="https://7antsgames.com/next/tiny-convoy/">
-<meta property="og:image" content="https://7antsgames.com/assets/next/tiny-convoy/trailer-poster.jpg">
+<meta property="og:image" content="https://7antsgames.com/assets/next/tiny-convoy/crossing-share.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="A blue truck tows a long chain of salvage trailers along a desert road, carrying 670 credits">
+<meta property="og:image:alt" content="A generator trailer breaks through the ice behind the truck in Tiny Convoy.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tiny Convoy: take everything, regret it later">
-<meta name="twitter:description" content="A small truck tows a chain of salvage trailers across a desert. Tiny Convoy is a prototype we might turn into a full game. Tell us if you'd play it.">
-<meta name="twitter:image" content="https://7antsgames.com/assets/next/tiny-convoy/trailer-poster.jpg">
-<meta name="twitter:image:alt" content="A blue truck tows a long chain of salvage trailers along a desert road, carrying 670 credits">
+<meta name="twitter:title" content="Tiny Convoy | A physics driving game">
+<meta name="twitter:description" content="Tow a chain of trailers across frozen rivers and desert canyons in Tiny Convoy. Watch the prototype and compare two attempts to get four workers home.">
+<meta name="twitter:image" content="https://7antsgames.com/assets/next/tiny-convoy/crossing-share.jpg">
+<meta name="twitter:image:alt" content="A generator trailer breaks through the ice behind the truck in Tiny Convoy.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=15">
+<link rel="stylesheet" href="/next/tiny-convoy/convoy.css?v=2">
 <script src="/app.js?v=14" defer></script>
+<script src="/next/tiny-convoy/convoy.js?v=1" defer></script>
 <script data-goatcounter="https://7antsgames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body class="convoy-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <a class="brand" href="/">
@@ -38,51 +40,117 @@
   <nav aria-label="Main">
     <a href="/momentummoproblems/">Mo Mentum Mo Problems</a>
     <a href="/slot-theory/">Slot Theory</a>
-    <a href="/next/">Next games</a>
+    <a href="/next/" aria-current="location">Next games</a>
     <a href="/#studio">Studio</a>
   </nav>
 </header>
 
-<main id="main">
-<section class="idea" aria-labelledby="idea-title" data-idea="tiny-convoy">
-  <div class="wrap">
-    <div class="idea-head">
-      <p class="kicker pixel">A prototype we might finish</p>
-      <h1 id="idea-title">Tiny Convoy<span class="idea-tag">Take everything. Regret it later.</span></h1>
-    </div>
+<main id="main" data-idea="tiny-convoy">
+  <svg class="tc-icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="tc-play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4.3c0-1.6 1.65-2.37 2.92-1.57l12.37 7.7a1.8 1.8 0 0 1 0 3.14l-12.37 7.7C6.65 22.07 5 21.3 5 19.7Z"/></symbol>
+    <symbol id="tc-vote" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H10l-6 4v-4H3z"/><path d="m8 10 3 3 5-5"/></g></symbol>
+    <symbol id="tc-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+    <symbol id="tc-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/></symbol>
+  </svg>
 
-    <div class="idea-clip">
-      <video data-watch="tiny-convoy" src="/assets/next/tiny-convoy/trailer.mp4" poster="/assets/next/tiny-convoy/trailer-poster.webp" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="Tiny Convoy: the prototype trailer"></video>
-    </div>
-    <p class="idea-label">Footage from the prototype. It has one desert route so far.</p>
-
-    <div class="idea-body">
-      <div>
-        <p>A small truck tows a chain of salvage trailers across a desert. Every trailer you hitch is worth credits or carries something useful, like fuel, repair kits or a winch, and every one makes the convoy heavier, longer and harder to stop. You can cut any hitch.</p>
-        <h2>How it plays</h2>
-        <ol class="idea-loop">
-          <li>Take a contract to deliver 300 credits' worth of salvage to the outpost.</li>
-          <li>Hitch the trailers you find on the way and grow the chain.</li>
-          <li>Get the whole convoy along the canyon roads and over a 4 m wide bridge.</li>
-          <li>Cut a trailer loose before it pulls the rest off the road.</li>
-        </ol>
-      </div>
-      <div class="idea-ask">
-        <h2>Should we keep building it?</h2>
-        <p>Tiny Convoy started as a concept film. It's a prototype now, and we are deciding whether to turn it into a full game. One click tells us whether you'd play it.</p>
-        <div class="cta-row">
-          <button class="btn btn-gold btn-big" type="button" data-vote="want" data-thanks="Thanks! That is exactly what we needed to know. Join the Discord to hear what happens next.">I'd play this</button>
-          <button class="btn btn-ghost btn-big" type="button" data-vote="pass" data-thanks="Thanks for saying so: that helps just as much. If you want to tell us why, we read everything on the Discord.">Not for me</button>
-        </div>
-        <div class="idea-thanks" hidden>
-          <p role="status"></p>
-          <a class="btn btn-discord" href="https://discord.com/invite/cEnnAErRvW" data-discord>Join the Discord</a>
+  <section class="tc-hero" aria-labelledby="idea-title">
+    <img class="tc-landscape" src="/assets/next/tiny-convoy/crossing.webp" srcset="/assets/next/tiny-convoy/crossing-1152.webp 1152w, /assets/next/tiny-convoy/crossing.webp 2304w"
+         sizes="(max-width: 760px) 166vw, (max-width: 940px) 916px, (max-width: 1050px) 1050px, 100vw" width="2304" height="1152" fetchpriority="high" alt="">
+    <div class="tc-wrap">
+      <div class="tc-intro">
+        <p class="tc-eyebrow">Game prototype</p>
+        <h1 id="idea-title"><span class="tc-visually-hidden">Tiny Convoy</span><img src="/assets/next/tiny-convoy/wordmark.svg" alt="" width="604" height="281"></h1>
+        <p class="tc-pitch">Tow a chain of trailers across frozen rivers and desert canyons. Every trailer makes the truck harder to stop.</p>
+        <div class="tc-actions">
+          <a class="tc-action tc-primary" href="/assets/next/tiny-convoy/trailer.mp4" data-trailer><svg aria-hidden="true"><use href="#tc-play"/></svg>Watch trailer</a>
+          <a class="tc-action tc-outline" href="#vote"><svg aria-hidden="true"><use href="#tc-vote"/></svg>Cast your vote</a>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="tc-wrap tc-reel" id="gameplay" aria-labelledby="clips-title">
+    <h2 class="tc-heading" id="clips-title">Gameplay clips</h2>
+    <div class="tc-clips">
+      <a class="tc-clip" href="/assets/next/tiny-convoy/bring-them-home.mp4" data-format="portrait">
+        <div class="tc-frame">
+          <img src="/assets/next/tiny-convoy/crew.webp" width="864" height="486" alt="">
+          <span class="tc-icon-play" aria-hidden="true"><svg><use href="#tc-play"/></svg></span>
+          <span class="tc-time">0:33</span>
+        </div>
+        <h3>Bring them home</h3>
+        <p>We broke the ice on the way out. We still had to get four workers back across.</p>
+      </a>
+      <a class="tc-clip" href="/assets/next/tiny-convoy/trailer.mp4" data-format="wide">
+        <div class="tc-frame">
+          <img src="/assets/next/tiny-convoy/desert.webp" width="864" height="486" alt="">
+          <span class="tc-icon-play" aria-hidden="true"><svg><use href="#tc-play"/></svg></span>
+          <span class="tc-time">0:32</span>
+        </div>
+        <h3>Desert crossing</h3>
+        <p>The bridge is 4 m wide. You can cut any hitch if a trailer goes over the edge.</p>
+      </a>
+      <a class="tc-clip" href="/assets/next/tiny-convoy/thin-ice.mp4" data-format="portrait">
+        <div class="tc-frame">
+          <img src="/assets/next/tiny-convoy/ice.webp" width="864" height="486" alt="">
+          <span class="tc-icon-play" aria-hidden="true"><svg><use href="#tc-play"/></svg></span>
+          <span class="tc-time">0:29</span>
+        </div>
+        <h3>Thin ice</h3>
+        <p>With the brakes off, the winch pulled the workshop trailer towards the river.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="tc-test" aria-labelledby="test-title">
+    <div class="tc-wrap tc-columns">
+      <div class="tc-tale">
+        <p class="tc-eyebrow">The return trip</p>
+        <h2 id="test-title">Where the bridge lands</h2>
+        <p>It only takes one generator to power the relay station. We delivered two so we could load the crew onto one trailer and a 27 m bridge onto the other.</p>
+        <p>The ice we broke on the way out left a gap. Pick a starting point to see where the far end of the bridge lands.</p>
+        <div class="tc-choices" aria-label="Bridge placement" role="group">
+          <a class="tc-option" href="/assets/next/tiny-convoy/bridge-break.mp4" data-outcome="The far end rested on cracked ice. It broke under the weight of the truck."><svg aria-hidden="true"><use href="#tc-play"/></svg>Build here</a>
+          <a class="tc-option" href="/assets/next/tiny-convoy/bridge-land.mp4" data-outcome="Both ends reached land. All four workers made it back to camp."><svg aria-hidden="true"><use href="#tc-play"/></svg>Move 3 m closer</a>
+        </div>
+      </div>
+      <figure class="tc-compare">
+        <video class="tc-trial" aria-label="Two recorded bridge placements" width="1152" height="648" preload="none" playsinline muted poster="/assets/next/tiny-convoy/bank.webp"></video>
+        <figcaption role="status">The yellow outline shows where the bridge will go.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tc-wrap tc-feedback" aria-labelledby="vote-title" id="vote">
+    <div>
+      <p class="tc-eyebrow">7 Ants Games</p>
+      <h2 id="vote-title">Would you play Tiny Convoy?</h2>
+      <p>We’re deciding whether to turn this prototype into a full game. Your vote is anonymous.</p>
+    </div>
+    <div class="tc-poll">
+      <div class="tc-actions">
+        <button class="tc-action tc-primary" type="button" data-vote="want" data-thanks="Thanks for voting. We read your feedback on Discord.">I’d play this</button>
+        <button class="tc-action tc-outline" type="button" data-vote="pass" data-thanks="Thanks for letting us know. You can tell us why on Discord.">Not for me</button>
+      </div>
+      <div class="idea-thanks" hidden>
+        <p role="status" tabindex="-1"></p>
+        <a href="https://discord.com/invite/cEnnAErRvW" data-discord>Join the Discord <svg aria-hidden="true"><use href="#tc-arrow"/></svg></a>
+      </div>
+      <noscript>Voting needs JavaScript. You can also give us feedback on <a href="https://discord.com/invite/cEnnAErRvW">Discord</a>.</noscript>
+    </div>
+  </section>
 </main>
+
+<dialog class="tc-player" aria-labelledby="tc-now">
+  <div class="tc-bar">
+    <strong id="tc-now"></strong>
+    <button type="button" aria-label="Previous clip" data-step="-1"><svg aria-hidden="true"><use href="#tc-arrow"/></svg></button>
+    <button type="button" aria-label="Next clip" data-step="1"><svg aria-hidden="true"><use href="#tc-arrow"/></svg></button>
+    <button type="button" aria-label="Close player" data-dismiss autofocus><svg aria-hidden="true"><use href="#tc-close"/></svg></button>
+  </div>
+  <video controls playsinline preload="none" aria-labelledby="tc-now" data-watch="tiny-convoy"></video>
+  <p class="tc-error" hidden>Playback failed. <a>Open the video file</a></p>
+</dialog>
 
 <footer class="foot">
   <span>© 2026 7 Ants Games</span>
@@ -90,10 +158,11 @@
     <a href="/">Home</a>
     <a href="/slot-theory/">Slot Theory</a>
     <a href="/momentummoproblems/">Mo Mentum Mo Problems</a>
+    <a href="/#studio">Studio</a>
     <a href="https://discord.com/invite/cEnnAErRvW">Discord</a>
     <a href="/privacy/">Privacy</a>
   </nav>
-  <span>No cookies. Anonymous page counts by GoatCounter, nothing personal. The clip is hosted here.</span>
+  <span>We host the videos here. GoatCounter counts visits and votes anonymously.</span>
 </footer>
 </body>
 </html>
