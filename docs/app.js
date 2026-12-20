@@ -156,8 +156,8 @@
     const play = box.querySelector("a[data-play]");
     if (play) play.addEventListener("click", () => count("play-" + idea));
   });
-  // The /next/ list: shuffled on every visit so no candidate gets the top spot for good; opening one is
-  // counted as open-<idea>.
+  // A list marked data-shuffle is shuffled on every visit. The /next/ list was until 2026-12-20; it now keeps
+  // a fixed order. Opening a candidate from it is counted as open-<idea>.
   document.querySelectorAll("[data-shuffle]").forEach((list) => {
     const items = Array.from(list.children);
     for (let i = items.length - 1; i > 0; i--) {
