@@ -594,6 +594,7 @@ a.trailer:hover .trailer-play { transform: translate(-50%, -50%) scale(1.06); }
 /* ---------- Next-game test pages (/next/...): one candidate, its clip, "should we make it?" ---------- */
 .idea { padding: clamp(96px, 10vw, 128px) 0 clamp(48px, 6vw, 72px); }
 .idea-head { max-width: 820px; margin-bottom: 26px; }
+.idea-head-wide { max-width: none; }
 .idea h1 { font-size: clamp(42px, 6.4vw, 76px); }
 .idea-tag { display: block; margin-top: 12px; font-size: clamp(20px, 2.6vw, 28px); color: var(--gold); letter-spacing: -0.01em; }
 .idea-clip { border: 1px solid var(--edge); border-radius: var(--radius); overflow: hidden; background: #000; }
