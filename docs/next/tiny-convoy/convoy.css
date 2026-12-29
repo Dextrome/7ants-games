@@ -129,7 +129,7 @@
 }
 .tc-heading::before { height: .75em; }
 .tc-heading::after { content: ""; height: 1px; background: var(--rule); flex: 1; margin-left: 10px; }
-.tc-clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.2vw, 36px); }
+.tc-clips { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 2.2vw, 36px); }
 .tc-clip { display: block; text-decoration: none; border-radius: 10px; min-width: 0; }
 .tc-frame {
   position: relative;
