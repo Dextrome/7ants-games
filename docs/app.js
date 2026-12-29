@@ -311,42 +311,41 @@
     load();
   }
 
-  // ---- Slot Theory trailer: hosted here, the video file loads only when someone presses play ----
-  const trailer = document.getElementById("trailer");
-  if (trailer) {
+  // ---- Slot Theory trailers: hosted here, a video file loads only when someone presses play ----
+  document.querySelectorAll("a.trailer").forEach((trailer) => {
     trailer.addEventListener("click", (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;  // a new tab, as the link asks
       if (trailer.dataset.failed) return;  // the player failed once: let the link open the file
       e.preventDefault();
       count("trailer-play");
       const player = document.createElement("video");
-      // H.264 first (plays everywhere, Safari and iOS included), WebM as the second format
-      const mp4 = trailer.getAttribute("href");
-      for (const [src, type] of [[mp4, "video/mp4"], [mp4.replace(/\.mp4$/, ".webm"), "video/webm"]]) {
-        const source = document.createElement("source");
-        source.src = src;
-        source.type = type;
-        player.append(source);
-      }
-      player.title = "Slot Theory trailer";
+      const source = document.createElement("source");  // H.264, which plays everywhere
+      source.src = trailer.getAttribute("href");
+      source.type = "video/mp4";
+      player.append(source);
+      player.title = trailer.dataset.title || "Slot Theory trailer";
       player.controls = true;
       player.autoplay = true;  // started by the click, so the browser allows the sound
       player.playsInline = true;
       player.preload = "auto";
+      // One trailer at a time
+      player.addEventListener("play", () => {
+        document.querySelectorAll(".trailer video").forEach((v) => { if (v !== player) v.pause(); });
+      });
       const frame = document.createElement("div");
       frame.className = "trailer";
       frame.append(player);
       trailer.replaceWith(frame);
       player.focus();
-      // No format played: put the still poster back, never a broken player
-      player.lastElementChild.addEventListener("error", () => {
+      // The file did not play: put the still poster back, never a broken player
+      source.addEventListener("error", () => {
         trailer.dataset.failed = "1";
         const label = trailer.querySelector(".trailer-play");
         if (label) label.lastChild.textContent = "Video will not play here. Open the file";
         frame.replaceWith(trailer);
       });
     });
-  }
+  });
 
   // ---- Mo' Mentum toy: a Kestrel chases the pointer, with no brakes ----
   const canvas = document.getElementById("toy");

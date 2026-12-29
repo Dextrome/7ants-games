@@ -10,8 +10,8 @@ Published at [7antsgames.com](https://7antsgames.com) with GitHub Pages from `ma
 (`docs/CNAME`; DNS at Cloudflare: CNAME `@` and `www` → `dextrome.github.io`, DNS only). Preview locally by serving `docs`
 (`python -m http.server 8080 -d docs`). No build step, no dependencies, no cookies. The only analytics is
 cookieless, anonymous GoatCounter (`7antsgames.goatcounter.com`, script tag after `app.js` on each page, click events in `app.js`); fonts are self-hosted (Silkscreen and Space Grotesk, SIL Open Font License). The Slot
-Theory trailer is self-hosted (`docs/assets/slot-theory/trailer.mp4`, H.264 for every device, plus a WebM; re-encoded from the 69 MB master
-to about 16 MB) and loads only when someone presses play. The only things from other sites are the GoatCounter script and the live status from our own game server.
+Theory trailers are self-hosted (`docs/assets/slot-theory/trailer-1.mp4` and `trailer-2.mp4`, 1080p60 H.264, re-encoded with x264 at CRF 30 from
+`promo/steam_2_0` in the game's repo) and load only when someone presses play. The only things from other sites are the GoatCounter script and the live status from our own game server.
 
 Every game and prototype we have made, with its effort and results, is mapped in `PROJECTS.md` (local only:
 gitignored, because it holds sales figures; refresh its effort numbers with `python tools/project_map.py`).

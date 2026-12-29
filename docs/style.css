@@ -359,7 +359,10 @@ h2 { font-size: clamp(38px, 5.6vw, 72px); font-weight: 700; letter-spacing: -0.0
 .shot:hover { transform: translateY(-3px) scale(1.01); border-color: var(--st-pink); box-shadow: 0 18px 40px -18px rgba(255, 63, 164, .6); }
 .shot-big { grid-column: 1 / -1; }
 
-.st-trailer { margin-bottom: clamp(32px, 5vw, 56px); }
+.st-trailer { margin-bottom: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.7vw, 20px); }
+/* The one that plays takes the full width, above the other */
+.st-trailer > div.trailer { grid-column: 1 / -1; order: -1; }
+@media (max-width: 760px) { .st-trailer { grid-template-columns: 1fr; } }
 .trailer {
   position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #000;
   border: 1px solid rgba(120, 140, 255, .3); box-shadow: 0 30px 80px -40px rgba(255, 63, 164, .7); text-decoration: none;

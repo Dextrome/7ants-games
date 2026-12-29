@@ -66,6 +66,8 @@ SLOT_SHOTS = [
     "01_breach_aegis", "02_choose_your_tower", "03_nyx7_bass_drop", "05_astra_singularity",
     "06_draft_your_modifiers", "07_detonator_chain_explosions", "08_rift_warp", "10_warden_lockdown",
 ]
+# (trailer number, second of its poster frame)
+SLOT_TRAILERS = [("1", "30.2"), ("2", "14.75")]
 
 
 def ff(*args: str) -> None:
@@ -187,9 +189,10 @@ def main() -> int:
             im = Image.open(gallery / f"{shot}.png").convert("RGB")
             im.resize((1600, 900), Image.LANCZOS).save(st / f"{shot}.jpg", quality=84, optimize=True)
             im.resize((640, 360), Image.LANCZOS).save(st / f"{shot}.thumb.jpg", quality=80, optimize=True)
-        # The trailer's poster: a shot without captions, so the page asks nothing of YouTube before play.
-        ff("-ss", "33", "-i", str(SLOT / "promo_images/trailer/slot_theory_trailer_script_20b.mp4"),
-           "-frames:v", "1", "-vf", "scale=1600:900", "-q:v", "4", str(st / "trailer-poster.jpg"))
+        # The posters of the two 2.0 trailers: a shot without captions from each.
+        for n, at in SLOT_TRAILERS:
+            ff("-ss", at, "-i", str(SLOT / f"promo/steam_2_0/Slot-Theory-Trailer{n}.mp4"),
+               "-frames:v", "1", "-vf", "scale=1600:900", "-q:v", "4", str(st / f"trailer-{n}.jpg"))
         logo = Image.open(SLOT / "promo_images/promo/slot_theory_logo_oneline.png")
         logo.thumbnail((1100, 1100), Image.LANCZOS)
         logo.save(st / "logo.png", optimize=True)
@@ -215,8 +218,9 @@ def main() -> int:
         for png in sorted((fo / "ships").glob("*.png")):
             webp(png, png.with_suffix(".webp"), SHIP_WEB, quality=85)
         webp(st / "logo.png", st / "logo-720.webp", 720, quality=88)
-        webp(st / "trailer-poster.jpg", st / "trailer-poster.webp")
-        webp(st / "trailer-poster.jpg", st / "trailer-poster-800.webp", 800)
+        for n, _ in SLOT_TRAILERS:
+            webp(st / f"trailer-{n}.jpg", st / f"trailer-{n}.webp")
+            webp(st / f"trailer-{n}.jpg", st / f"trailer-{n}-800.webp", 800)
         for shot in SLOT_SHOTS:
             webp(st / f"{shot}.thumb.jpg", st / f"{shot}.thumb.webp")
             webp(st / f"{shot}.thumb.jpg", st / f"{shot}.thumb-400.webp", 400)
